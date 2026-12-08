@@ -521,13 +521,123 @@ function showView(name) {
     });
 }
 
+/* ---------- 写真の並び替えページ（?id=作品&edit） ----------
+   ドラッグか ↑↓ で並べ替え、「左と横並び」で同じ行に。
+   下に出る文字をコピーして送ると、その順番でサイトに反映できる */
+function renderEditor(work) {
+    const nameOf = src => (src || "").split("/").pop().replace(/\.[a-z]+$/i, "");
+    // 今の並びを、章の見出し＋写真の一覧にする
+    const items = [];
+    const spec = work.mediaRows || [];
+    let flat = [];
+    (work.sections || []).forEach((s, i) => {
+        items.push({ head: true, title: `${pad(i + 1)} ${s.title}` });
+        (s.images || []).forEach(m => {
+            const list = m && Array.isArray(m.row) ? m.row : [m];
+            list.forEach((x, j) => {
+                const o = typeof x === "string" ? { src: x } : x;
+                const it = { o, join: j > 0 };
+                items.push(it); flat.push(it);
+            });
+        });
+    });
+    // mediaRows の横並びを「左と横並び」に置き換える
+    let k = 0;
+    spec.forEach(n => {
+        (Array.isArray(n) ? n : [n]).forEach(c => {
+            for (let j = 0; j < c && k < flat.length; j++, k++) if (j > 0) flat[k].join = true;
+        });
+    });
+
+    const el = document.getElementById("view-detail");
+    const draw = () => {
+        let num = 0;
+        el.innerHTML = `
+            <div class="editor">
+                <p class="editor-title">写真の並び替え：${esc(work.title)}</p>
+                <p class="editor-help">写真をドラッグするか、↑↓で動かしてください。章の見出しをまたいで動かすと、その章の写真になります。<br>「左と横並び」にチェックすると、ひとつ前の写真と同じ行に並びます。最後に下の「コピー」を押して、チャットに貼り付けて送ってください。</p>
+                <ol class="editor-list">
+                    ${items.map((it, i) => it.head
+                        ? `<li class="editor-head">${esc(it.title)}</li>`
+                        : `<li class="editor-item${it.join ? " is-join" : ""}" draggable="true" data-i="${i}">
+                            <span class="editor-num">${++num}</span>
+                            ${it.o.video ? `<span class="editor-thumb editor-video">動画</span>` : `<img class="editor-thumb" src="${esc(it.o.src)}" alt="">`}
+                            <span class="editor-name">${esc(it.o.video ? "動画" : nameOf(it.o.src))}${it.o.caption ? `<small>${esc(it.o.caption)}</small>` : ""}</span>
+                            <label class="editor-join"><input type="checkbox" data-join="${i}"${it.join ? " checked" : ""}> 左と横並び</label>
+                            <span class="editor-move"><button type="button" data-up="${i}">↑</button><button type="button" data-down="${i}">↓</button></span>
+                        </li>`).join("")}
+                </ol>
+                <textarea class="editor-out" readonly rows="8">${esc(output())}</textarea>
+                <p><button type="button" class="editor-copy">コピー</button> <a href="?id=${esc(work.id)}" data-work="${esc(work.id)}">作品ページに戻る</a></p>
+            </div>`;
+        bind();
+    };
+    // 送ってもらう文字：章ごとに、行は「/」、同じ行は「+」でつなぐ
+    function output() {
+        const lines = [`[${work.id}]`];
+        let line = null, row = [];
+        const flush = () => { if (row.length) line.rows.push(row.join(" + ")); row = []; };
+        const out = [];
+        items.forEach(it => {
+            if (it.head) { if (line) { flush(); out.push(line); } line = { title: it.title, rows: [] }; return; }
+            const n = it.o.video ? "動画" : nameOf(it.o.src);
+            if (!it.join) flush();
+            row.push(n);
+        });
+        if (line) { flush(); out.push(line); }
+        out.forEach(l => lines.push(`${l.title}: ${l.rows.join(" / ")}`));
+        return lines.join("\n");
+    }
+    const move = (from, to) => {
+        if (to < 1 || to >= items.length || from === to) return;   // 1つ目の見出しより上には置かない
+        const [it] = items.splice(from, 1);
+        items.splice(to, 0, it);
+        // 動かした写真と、章の最初の写真は、横並びを外しておく
+        it.join = false;
+        items.forEach((x, i) => { if (!x.head && items[i - 1] && items[i - 1].head) x.join = false; });
+        draw();
+    };
+    function bind() {
+        el.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const i = +b.dataset.up; move(i, i - 1); });
+        el.querySelectorAll("[data-down]").forEach(b => b.onclick = () => { const i = +b.dataset.down; move(i, i + 1); });
+        el.querySelectorAll("[data-join]").forEach(c => c.onchange = () => { items[+c.dataset.join].join = c.checked; draw(); });
+        let dragFrom = null;
+        el.querySelectorAll(".editor-item").forEach(li => {
+            li.addEventListener("dragstart", e => { dragFrom = +li.dataset.i; e.dataTransfer.effectAllowed = "move"; li.classList.add("is-drag"); });
+            li.addEventListener("dragend", () => li.classList.remove("is-drag"));
+        });
+        el.querySelectorAll(".editor-item, .editor-head").forEach((li, idx) => {
+            li.addEventListener("dragover", e => { e.preventDefault(); li.classList.add("is-over"); });
+            li.addEventListener("dragleave", () => li.classList.remove("is-over"));
+            li.addEventListener("drop", e => {
+                e.preventDefault();
+                const to = [...el.querySelectorAll(".editor-list > li")].indexOf(li);
+                if (dragFrom != null) move(dragFrom, dragFrom < to ? to : to + (li.classList.contains("editor-head") ? 1 : 0));
+                dragFrom = null;
+            });
+        });
+        const copy = el.querySelector(".editor-copy");
+        copy.onclick = async () => {
+            const t = el.querySelector(".editor-out");
+            try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand("copy"); }
+            copy.textContent = "コピーしました";
+        };
+        bindInternalLinks(el);
+    }
+    draw();
+}
+
 function applyRoute(search) {
     const params = new URLSearchParams(search);
     const id = params.get("id");
     const page = params.get("page");
     const work = id && worksData.find(w => w.id === id);
 
-    if (work) {
+    if (work && params.has("edit")) {
+        renderEditor(work);
+        showView("detail");
+        document.title = `並び替え：${work.title} | ${BASE_TITLE}`;
+    } else if (work) {
         renderDetail(work);
         showView("detail");
         document.title = `${work.titleEn || work.title} | WORKS | ${BASE_TITLE}`;
