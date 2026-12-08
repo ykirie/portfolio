@@ -283,22 +283,28 @@ function renderDetailStory(work) {
         <article class="story">
             ${hero}
             <div class="story-body">
-                <header class="story-head">
-                    <h1 class="story-title">
-                        ${work.titleEn ? `<span class="en">${esc(work.titleEn)}</span>` : ""}
-                        ${work.title ? `<span class="jp">${esc(work.title)}</span>` : ""}
-                    </h1>
-                    <div class="story-row">
-                        ${info}
-                        ${work.lead ? leadHTML(work.lead) : "<div></div>"}
+                <div class="story-split">
+                    <div class="story-text">
+                        <header class="story-head">
+                            <h1 class="story-title">
+                                ${work.titleEn ? `<span class="en">${esc(work.titleEn)}</span>` : ""}
+                                ${work.title ? `<span class="jp">${esc(work.title)}</span>` : ""}
+                            </h1>
+                            <div class="story-row">
+                                ${info}
+                                ${work.lead ? leadHTML(work.lead) : "<div></div>"}
+                            </div>
+                        </header>
+                        ${secHTML}
+                        ${(work.notes || []).length ? `<div class="story-row story-notes"><div></div>${notesHTML(work)}</div>` : ""}
+                        ${credits}
                     </div>
-                </header>
-                ${mediaBlock(top, name)}
-                ${secHTML}
-                ${(work.notes || []).length ? `<div class="story-row story-notes"><div></div>${notesHTML(work)}</div>` : ""}
-                ${mediaAll}
+                    <div class="story-images">
+                        ${mediaBlock(top, name)}
+                        ${mediaAll}
+                    </div>
+                </div>
                 ${galleryHTML}
-                ${credits}
                 <nav class="pager story-pager">
                     ${prev ? `<a href="?id=${esc(prev.id)}" data-work="${esc(prev.id)}">← PREV</a>` : "<span></span>"}
                     <a href="./" data-link="works" class="pager-index" aria-label="作品一覧へ">
@@ -311,6 +317,26 @@ function renderDetailStory(work) {
     `;
     bindInternalLinks(el);
     bindFocus(el);
+    fitStickyText(el);
+}
+
+/* 左の文章をスクロールしても画面に残す。
+   画面より長いときは、文章の最後まで読み進めたところで下端が止まる */
+function fitStickyText(root) {
+    const t = root.querySelector(".story-text");
+    if (!t) return;
+    const check = () => {
+        if (!t.isConnected) return;
+        const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 96;
+        const topFit = head + 16;
+        const h = t.offsetHeight;
+        t.style.top = (h + topFit + 32 <= window.innerHeight ? topFit : window.innerHeight - h - 32) + "px";
+    };
+    requestAnimationFrame(check);
+    setTimeout(check, 500);
+    if (window.__stickyCheck) window.removeEventListener("resize", window.__stickyCheck);
+    window.__stickyCheck = check;
+    window.addEventListener("resize", check);
 }
 
 /* ---------- 作品ページ：左に文章・右に写真（columns） ---------- */

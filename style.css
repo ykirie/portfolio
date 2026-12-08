@@ -526,7 +526,27 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 }
 .gallery-grid .video { aspect-ratio: 4 / 3; }
 
-.story-credits { margin-top: 96px; }
+.story-credits { margin-top: 72px; }
+
+/* 左に文章、右に写真（aki-inomata.com のように） */
+.story-split {
+    display: grid;
+    grid-template-columns: minmax(300px, 34%) minmax(0, 1fr);
+    gap: 0 64px;
+    align-items: start;
+    padding-top: 40px;
+}
+.story-split .story-head { padding-top: 0; }
+.story-text {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+}
+.story-images > .story-media:first-child { margin-top: 0; }
+.story-images .story-media { align-items: stretch; }
+.story-images .story-media > .figure { display: block; width: 100%; }
+.story-images .story-media > .figure figcaption { display: block; }
+.story-images .story-media .figure img { width: 100%; max-height: none; }
+.story-split .story-sec { margin-top: 44px; }
 .story-credits .credits { margin: 12px 0 0; padding: 0; border: 0; }
 .story-notes { margin-top: 32px; }
 .story-pager { margin-top: 64px; }
@@ -658,6 +678,9 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
     .media-row { grid-template-columns: 1fr; }
     .story-sec { margin-top: 44px; }
     .story-media-all { margin-top: 72px; }
+    .story-split { display: block; padding-top: 24px; }
+    .story-text { position: static; }
+    .story-images { margin-top: 56px; }
     .story-sec .story-media { margin-top: 32px; }
     .story-media.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .story-gallery, .story-credits { margin-top: 72px; }
