@@ -299,7 +299,7 @@ const worksData = [
         year: "2026",
         materials: "",
         role: "",
-        thumbnail: "images/touch-leaves/01-crayon.jpg",
+        thumbnail: "images/touch-leaves/01-crayon.png",
         hero: false,   // 上部の大きな写真は出さず、写真はすべて右の列に並べる
         lead: [
             "葉の表面をこすると、葉にどんな変化が起きるのかを試した。",
@@ -317,7 +317,7 @@ const worksData = [
                 hideTitle: true,   // 文章はリードにまとめたので、見出しは出さない
                 text: [],
                 images: [
-                    { src: "images/touch-leaves/01-crayon.jpg", caption: "クレヨンのように色素が移る" },
+                    { src: "images/touch-leaves/01-crayon.png", caption: "クレヨンのように色素が移る" },
                     { src: "images/touch-leaves/02-1-file.jpg", caption: "やすりで丸部分をこすった" },
                     { src: "images/touch-leaves/02-2-file-wet.jpg", caption: "濡らした後" },
                     { src: "images/touch-leaves/03-1-brush.jpg", caption: "歯ブラシで三角部分をこすった" },
@@ -336,7 +336,7 @@ const worksData = [
         year: "2026",
         materials: "鏡、UVレジン",
         role: "",
-        thumbnail: "images/mirror/thumb.jpg",   // Adobeと同じ切り取り
+        thumbnail: "images/mirror/thumb.png",   // Adobeと同じ切り取り
         lead: [
             "鏡に映った頬を、しずくが伝っているように見えます。それは涙にも、汗にも、ただの水滴にも見えます。鏡面にUVレジンでしずくの形をつくり、同じ鏡をのぞいても、見る人やそのときの気持ちによって違うものが見えてくる体験を探りました。",
             "実験で鏡に水をつけてみると、水が自分の肌を流れているようで涼しく感じる人もいれば、涙が流れているように悲しく感じる人もいました。",
@@ -350,7 +350,7 @@ const worksData = [
                 hideTitle: true,
                 text: [],
                 images: [
-                    { src: "images/mirror/01.jpg", caption: "実際に使用している例" }
+                    { src: "images/mirror/01.png", caption: "実際に使用している例" }
                 ]
             }
         ],
@@ -365,7 +365,7 @@ const worksData = [
         year: "2025",
         materials: "water, half mirror, camera, projector",
         role: "",
-        thumbnail: CDN + "421d6231-5251-4e95-ac88-5e94b5550345_rw_1920.jpg?h=784dac15023e56e88c84745e11e7a0f0",
+        thumbnail: "images/wave-boundary/421d6231.jpg",
         lead: "水とハーフミラー、カメラ、プロジェクターを用いて、自己像が複数の時間と層を持って重なって現れる状況を表現したインスタレーション。",
         topImages: [
             { video: "https://www-ccv.adobe.io/v1/player/ccv/Jznyd6zkNIp/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "展示の様子" },
@@ -389,8 +389,8 @@ const worksData = [
                     "水と鏡によって揺らぐ反射像、ハーフミラー越しに捉えられる身体、そして少し前の自分の動きが投影として重なり合うことで、現在の自分の手、反射された自分の手、過去の動きの痕跡の映像を同時に見ることができる。"
                 ],
                 images: [
-                    { src: CDN + "421d6231-5251-4e95-ac88-5e94b5550345_rw_1920.jpg?h=784dac15023e56e88c84745e11e7a0f0", caption: "水に映像（光）を投影することによって生まれる反射光のゆらめき" },
-                    { src: CDN + "422e8d7b-8809-4773-b7fd-4d380318283e_rw_1920.png?h=d1091d08ff9621ca26d70c559696c51e", caption: "システム概要図" }
+                    { src: "images/wave-boundary/421d6231.jpg", caption: "水に映像（光）を投影することによって生まれる反射光のゆらめき" },
+                    { src: "images/wave-boundary/422e8d7b.png", caption: "システム概要図" }
                 ]
             },
             {
@@ -462,7 +462,7 @@ const worksData = [
         exhibitions: [
             "ozm_sis vol.2／Artist Cafe Fukuoka ／2025年7月26日"
         ],
-        thumbnail: CDN + "1045b201-3fb6-48c3-a852-46e32fe97736_rwc_472x0x2261x1768x2261.png?h=f54324f08023c5783e1e95f057fe80ae",
+        thumbnail: "images/ozm-sis-02/01-thumb.png",
         lead: [
             "ダンサーとして、身体の動きからリアルタイムに映像を生成するパフォーマンスプロジェクトに参加した。映像を司るVJと、身体を司るダンサーが互いに反応し合いながら、その場で変化し続ける空間表現をつくる試み。",
             "パフォーマンスは、初めに音だけが流れる状態から始まる。ダンサーは鑑賞者が座る空間の中を縫うように動き始め、鑑賞者の中に演者が混ざり込むことで、「見る人」と「見られる人」の境界が少しずつ曖昧になっていく。",
@@ -501,7 +501,7 @@ const worksData = [
         year: "2024",
         materials: "Processing",
         role: "",
-        thumbnail: CDN + "c00ee6fe-9176-4407-9b47-e934dabbd2cf_rwc_241x0x2041x1596x2041.png?h=89221770c3de5fcaea6d66bb97b765af",
+        thumbnail: "images/time-edge/thumb.png",
         lead: "【書くこと】元サイトに説明文がなかったので空けてあります。2つの映像実験に共通するテーマ。",
         topImages: [],
         sections: [
@@ -533,7 +533,7 @@ const worksData = [
         year: "2024",
         materials: "Processing, Arduino, M5Stick",
         role: "",
-        thumbnail: CDN + "837bc66c-add7-4b16-a3f1-0b8eb25dc1cd_rw_1200.png?h=248283578c048aecea9bf2795ceaa1f3",
+        thumbnail: "images/melodic-creator/837bc66c.png",
         lead: [
             "デバイスの傾きによって画面上の点を動かし、生成されたイラストに触れることで音と視覚効果が生まれる演奏体験を制作。",
             "画面上に現れるイラストは、生成されるたびに位置や色が変化するため、同じ操作をしても毎回異なる音が生まれる。M5Stick を入力とし、Arduino を通じて Processing に動作の加速度や傾きの情報を送信している。",
@@ -542,7 +542,7 @@ const worksData = [
             "今後は、複数人が同時に参加し、それぞれの操作によって生まれる音や視覚効果が重なり合うことで、一人ではつくれない即興的な演奏空間へと発展させたいと考えている。"
         ],
         topImages: [
-            CDN + "837bc66c-add7-4b16-a3f1-0b8eb25dc1cd_rw_1200.png?h=248283578c048aecea9bf2795ceaa1f3",
+            "images/melodic-creator/837bc66c.png",
             { video: "https://www-ccv.adobe.io/v1/player/ccv/JyR65EV5ZyL/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View" }
         ],
         sections: [],
