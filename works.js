@@ -272,7 +272,7 @@ const worksData = [
         materials: "",
         role: "",
         thumbnail: "images/dekoboko-shoes/header.jpg",
-        focusY: 0.76,
+        focusY: 0.84,
         lead: [
             "「靴底の形が変わったら、歩きたくなる場所も変わるだろうか」",
             "岩の隙間をすみかにするオオサンショウウオを手がかりに、でこぼこの靴底で街を歩きながら、自分の足にとっての「すみか」を探してみるワークショップのアイデアです。",
