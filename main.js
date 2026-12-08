@@ -255,17 +255,28 @@ function renderDetailStory(work) {
         return x.first ? html.replace(/^(\s*<\w+)/, `$1 data-sec="${x.sec}"`) : html;
     };
     const rowsSpec = work.mediaRows || [];
-    const mediaRows = [];
+    // blocks：1行ずつ、または [2, 2] のようなまとまり（set）
+    const blocks = [];
     for (let k = 0, r = 0; k < allMedia.length; r++) {
-        const n = rowsSpec[r] || 1;
-        mediaRows.push(allMedia.slice(k, k + n));
-        k += n;
+        const spec = rowsSpec[r];
+        if (Array.isArray(spec)) {
+            const rows = [];
+            spec.forEach(n => { if (k < allMedia.length) { rows.push(allMedia.slice(k, k + n)); k += n; } });
+            blocks.push({ set: true, rows });
+        } else {
+            const n = spec || 1;
+            blocks.push({ set: false, rows: [allMedia.slice(k, k + n)] });
+            k += n;
+        }
     }
+    const rowHTML = row => row.length > 1
+        ? `<div class="media-row" style="--n:${row.length}">${row.map(mediaOf).join("")}</div>`
+        : mediaOf(row[0]);
     const mediaAll = allMedia.length ? `
         <div class="story-media story-media-all">
-            ${mediaRows.map(row => row.length > 1
-                ? `<div class="media-row" style="--n:${row.length}">${row.map(mediaOf).join("")}</div>`
-                : mediaOf(row[0])).join("")}
+            ${blocks.map(b => b.set
+                ? `<div class="media-set">${b.rows.map(rowHTML).join("")}</div>`
+                : rowHTML(b.rows[0])).join("")}
         </div>` : "";
 
     const galleryHTML = gallery.length ? `

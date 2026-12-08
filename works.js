@@ -78,7 +78,7 @@ const worksData = [
         // 作品ページいちばん上（横幅いっぱい）と一覧のサムネイル
         thumbnail: "images/awai-no-kotoba/header.jpg",
         focusY: 0.386,      // 写真の上から38.6%の位置をヘッダー・一覧の中心にする（以前のAdobeの切り抜きと同じ）
-        mediaRows: [1, 4, 1],   // 写真の並び：1枚目を大きく、ウェブ画面4枚を横並び、展示風景を大きく
+        mediaRows: [1, [2, 2], 1],   // 写真の並び：1枚目を大きく、ウェブ画面4枚を2枚ずつ（ひとまとまり）、展示風景を大きく
         // リード文：\n のところで改行される（文の切れ目で改行）
         lead: [
             "私が過ごした一日に、いくつの題名がつくだろう。",
@@ -205,46 +205,64 @@ const worksData = [
         title: "壊れたカップはなにかのすみか？",
         type: "Workshop",
         year: "2026",
-        materials: "",
-        role: "企画・制作",
-        thumbnail: CDN + "cd3f68f1-a886-4cc2-9f9f-47e93a6a098e_rwc_0x116x1071x837x1071.jpg?h=5d1f527b8ef3c70787c00737a0a18fb3",
-        lead: "",
-        topImages: [
-            CDN + "3753411b-19d0-4644-a8d8-e9e5e3890dd4_rw_1200.jpg?h=be8e5115f3f22d7381d936f1e7deecc6"
+        materials: "粘土、日用品の小物、パンフレット、3Dプリント道具",
+        role: "企画・開催",
+        exhibitions: [
+            "“にちなんいろフェス” 日南町役場, 鳥取"
         ],
-        gallery: [
-            CDN + "94cc4b24-1aca-49c3-96ea-a13a0a1b9f9a_rw_1920.jpg?h=08cc1c6abc6c8901ed6d64be669356ef",
-            CDN + "56fa3b28-32b3-45d6-9573-6769410c87f0_rw_1920.jpg?h=5181fab232ade42f7519eedb1b20985b",
-            CDN + "bc9391f3-0493-4c46-aabf-cb898a762ebb_rw_1920.jpg?h=095b7ae12ec4a524957151270ac9b732"
-        ],
+        thumbnail: "images/broken-cup/header.jpg",
+        // 写真の並び：1行に何枚並べるか。[2, 2] のように [ ] で囲むと、その行をひとまとまりにして上下を少し空ける
+        mediaRows: [1, 1, 2, 1, 1, 3, 1, 2, 2],
+        lead: "崩れたブロックの隙間をすみかにすると言われているオオサンショウウオ。変形は「こわれ」ではなく、新しい使い道の始まりかもしれません。ワークショップでは、身体やへんてこな道具を使った日常の動きで、粘土のカップを変形させます。生まれたゆがみやでこぼこを、別のモノのすみかとして見つめ直しませんか？",
+        topImages: [],
         sections: [
             {
                 title: "背景",
                 titleEn: "Background",
-                text: ["【書くこと】元サイトに説明文がなかったので空けてあります。どんな問いから生まれたワークショップか。"],
-                images: []
+                text: [
+                    "日南町の川では、水の流れが護岸ブロックを削り、そこにできた隙間がオオサンショウウオのすみかになることがあります。人にとっては修理したい「こわれ」が、そこに身を寄せる生きものにとっては、ちょうどよい形になっている。その関係に興味を持ちました。",
+                    "彼らの生活を人間スケールで取り出してみたい。すると身近なカップでも、同じことを体験できるかもしれないと考えました。カップとして見ると気になる割れやへこみも、そこに小物をひとつ置いてみると、その小物がぴたりと収まる場所に見えてきます。普段なら捨ててしまう形でも、視点を変えてみると他の使われ方があるかもしれない、それを自分の手で探してみる体験を企画しました。"
+                ],
+                images: [
+                    { src: "images/broken-cup/pamphlet-2.jpg", caption: "パンフレットより「川のすみかのひみつ」" }
+                ]
             },
             {
                 title: "プログラム",
                 titleEn: "Program",
-                text: ["【書くこと】参加者・当日の流れ・参加者がつくったもの。"],
-                images: []
+                text: [
+                    "参加者は動詞カードを選び、そこに書かれた動きを、身体やへんてこな道具を使って試します。レベル1から3へと進むうちに、粘土のカップには思いがけないへこみや隙間ができます。",
+                    "今度は、小物を手に取って、そのでこぼこにあててみます。どの小物が、どんな向きなら収まるだろう。ぴたりとくる居場所が見つかったら、その「すみか」に名前をつけます。最後に、小物がそこに収まった様子を撮影し、記録を残していきます。"
+                ],
+                images: [
+                    { src: "images/broken-cup/pamphlet-3.jpg", caption: "パンフレットより「WSのながれ」" },
+                    { src: "images/broken-cup/cup.jpg", caption: "粘土のカップ" },
+                    { src: "images/broken-cup/dougu.jpg", caption: "へんてこ道具" }
+                ]
             },
             {
-                title: "パンフレット",
-                titleEn: "Pamphlet",
-                text: ["パンフレット制作"],
-                cols: 2,
+                title: "当日の様子",
+                titleEn: "Workshop",
+                text: [],
                 images: [
-                    CDN + "2920621a-72c4-4def-9777-23a3b96deac8_rw_1920.png?h=0c9f8c1f21392870bd99e56eab59fbaa",
-                    CDN + "a28415f2-c5cd-43f1-9453-75e181385a16_rw_1920.png?h=cba562a136e9a0e93815e696e4edd66f",
-                    CDN + "61ebcaf7-045e-4438-8230-6c86a3a14c7a_rw_1920.png?h=cff2cd670b2a2e2779aceaed8ff750f0",
-                    CDN + "229fb79e-05a3-40d1-8fc7-e247aef86e3c_rw_1920.png?h=49e78bd6ace5e611bd0bad14ad631535"
+                    { src: "images/broken-cup/top.jpg", caption: "" },
+                    { src: "images/broken-cup/table.jpg", caption: "" },
+                    { src: "images/broken-cup/sakuhin1.jpg", caption: "" },
+                    { src: "images/broken-cup/sakuhin2.jpg", caption: "" },
+                    { src: "images/broken-cup/sakuhin3.jpg", caption: "" },
+                    { src: "images/broken-cup/boards.jpg", caption: "" },
+                    { src: "images/broken-cup/tools-table.jpg", caption: "カップの変形に使う、3Dプリントした道具" },
+                    { src: "images/broken-cup/pamphlet-0.jpg", caption: "日南町のオオサンショウウオと、そのすみかを紹介するパンフレット" },
+                    { src: "images/broken-cup/pamphlet-1.jpg", caption: "" },
+                    { src: "images/broken-cup/pamphlet-4.jpg", caption: "" }
                 ]
             }
         ],
+        gallery: [],
+        notes: [],
         credits: [
-            { label: "企画・制作", value: "早稲田大学大学院 基幹理工学研究科 橋田朋子研究室　山本桐依、大山晴生、本田亮斗" }
+            { label: "企画・制作", value: "早稲田大学大学院 基幹理工学研究科 表現工学専攻 橋田研究室　山本桐依、大山晴生、本田亮斗" },
+            { label: "協力", value: "日南町教育委員会 事務局 主幹学芸員 伊田直起" }
         ]
     },
 
