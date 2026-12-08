@@ -95,6 +95,26 @@ function notesHTML(work) {
         <li><span class="note-mark">${esc(n.mark || `*${i + 1}`)}</span>${linkOrText(n)}</li>`).join("")}</ol>`;
 }
 
+// 写真の「見せたい中心」を合わせる。focusY は写真の上から何割の位置を中心にするか（0〜1）
+// 枠いっぱいに切り抜いたとき、その位置が枠の上下中央にくるように object-position を計算する
+function applyFocus(img) {
+    const fy = parseFloat(img.dataset.focusY);
+    if (isNaN(fy) || !img.naturalWidth) return;
+    const bw = img.clientWidth, bh = img.clientHeight;
+    const scale = Math.max(bw / img.naturalWidth, bh / img.naturalHeight);
+    const ih = img.naturalHeight * scale;
+    if (ih <= bh + 1) return;
+    const shift = Math.min(Math.max(fy * ih - bh / 2, 0), ih - bh);
+    img.style.objectPosition = `50% ${(shift / (ih - bh)) * 100}%`;
+}
+function bindFocus(root) {
+    root.querySelectorAll("img[data-focus-y]").forEach(img => {
+        if (img.complete) applyFocus(img);
+        img.addEventListener("load", () => applyFocus(img));
+    });
+}
+window.addEventListener("resize", () => document.querySelectorAll("img[data-focus-y]").forEach(applyFocus));
+
 /* ---------- ヘッダー ---------- */
 
 function pageHref(page) {
@@ -146,7 +166,7 @@ function renderWorksList() {
             <a class="card" href="?id=${esc(w.id)}" data-work="${esc(w.id)}">
                 <div class="card-img">${
                     w.thumbnail
-                        ? `<img src="${esc(w.thumbnail)}" alt="${esc(w.titleEn || w.title)}" loading="lazy">`
+                        ? `<img src="${esc(w.thumbnail)}" alt="${esc(w.titleEn || w.title)}" loading="lazy"${w.focusY != null ? ` data-focus-y="${esc(w.focusY)}"` : ""}>`
                         : `<div class="ph" aria-hidden="true"><span>Image</span></div>`
                 }</div>
                 <p class="card-title ${w.titleEn ? "is-en" : ""}">${esc(w.titleEn || w.title)}</p>
@@ -157,6 +177,7 @@ function renderWorksList() {
 
     const view = document.getElementById("view-works");
     view.innerHTML = `${filter}<ul class="grid">${html}</ul>`;
+    bindFocus(view);
 
     view.querySelectorAll(".filter button").forEach(btn => btn.addEventListener("click", () => {
         const t = btn.dataset.type;
@@ -188,7 +209,7 @@ function renderDetailStory(work) {
 
     // いちばん上の横幅いっぱいの写真（サムネイルを使う）
     const hero = work.thumbnail
-        ? `<div class="story-hero"><img src="${esc(work.thumbnail)}" alt="${esc(name)}"></div>`
+        ? `<div class="story-hero"><img src="${esc(work.thumbnail)}" alt="${esc(name)}"${work.focusY != null ? ` data-focus-y="${esc(work.focusY)}"` : ""}></div>`
         : `<div class="story-hero"><div class="ph" aria-hidden="true"><span>Image</span></div></div>`;
 
     const info = captionHTML(work);
@@ -260,6 +281,7 @@ function renderDetailStory(work) {
         </article>
     `;
     bindInternalLinks(el);
+    bindFocus(el);
 }
 
 /* ---------- 作品ページ：左に文章・右に写真（columns） ---------- */
@@ -398,6 +420,7 @@ function renderContact() {
 /* ---------- 画面の切り替え ---------- */
 
 function showView(name) {
+    requestAnimationFrame(() => document.querySelectorAll(`#view-${name} img[data-focus-y]`).forEach(applyFocus));
     document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== `view-${name}`);
     const current = name === "detail" ? "works" : name;
     document.querySelectorAll(".nav-list a").forEach(a => {
