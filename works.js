@@ -241,8 +241,8 @@ const worksData = [
                 images: [
                     { src: "images/broken-cup/boards.jpg", caption: "" },
                     { src: "images/broken-cup/pamphlet-1.jpg", caption: "" },
-                    { src: "images/broken-cup/pamphlet-3.jpg", caption: "パンフレットより「WSのながれ」" },
                     { src: "images/broken-cup/pamphlet-2.jpg", caption: "パンフレットより「川のすみかのひみつ」" },
+                    { src: "images/broken-cup/pamphlet-3.jpg", caption: "パンフレットより「WSのながれ」" },
                     { src: "images/broken-cup/pamphlet-4.jpg", caption: "" },
                     { src: "images/broken-cup/cup.jpg", caption: "粘土のカップ" },
                     { src: "images/broken-cup/table.jpg", caption: "" },
