@@ -46,6 +46,10 @@ function pad(n) {
 
 // 写真・動画1つ分のHTML。src が空なら灰色の仮画像を出す
 function mediaHTML(item, alt) {
+    // { row: [写真, 写真] } と書くと、2枚を横に並べる
+    if (item && Array.isArray(item.row)) {
+        return `<div class="media-row">${item.row.map(x => mediaHTML(x, alt)).join("")}</div>`;
+    }
     const obj = typeof item === "string" ? { src: item } : (item || {});
     const caption = obj.caption ? `<figcaption>${esc(obj.caption)}</figcaption>` : "";
     if (obj.video) {

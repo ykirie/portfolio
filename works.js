@@ -24,6 +24,7 @@
 //     points … 箇条書き（なくてもOK）
 //     images … 写真（右の列に縦に並びます）
 //     cols: 2  … 写真を2列に並べたいとき（3列なら cols: 3）
+//     { row: [写真, 写真] } … 特定の2枚だけを横に並べたいとき
 
 /* ===== コピー用（空の作品） =====
     {
@@ -179,7 +180,11 @@ const worksData = [
                     { src: "images/alternative-isu/03.jpg", caption: "" },
                     { src: "images/alternative-isu/03-1.jpg", caption: "" },
                     { src: "images/alternative-isu/03-2.jpg", caption: "" },
-                    { src: "images/alternative-isu/03-3.jpg", caption: "オルタナティブ椅子：街中の座れるかもしれない場所のコラージュ椅子" }
+                    // コラージュ椅子と、その構想スケッチを横に並べる
+                    { row: [
+                        { src: "images/alternative-isu/03-3.jpg", caption: "オルタナティブ椅子：街中の座れるかもしれない場所のコラージュ椅子" },
+                        { src: "images/alternative-isu/03-4.jpg", caption: "構想スケッチ：座れそうな場所を、座る人の視点で撮った写真を同じ方向に貼る" }
+                    ] }
                 ]
             }
         ],
