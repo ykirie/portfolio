@@ -212,7 +212,7 @@ const worksData = [
         ],
         thumbnail: "images/broken-cup/header.jpg",
         // 写真の並び：1行に何枚並べるか。[2, 2] のように [ ] で囲むと、その行をひとまとまりにして上下を少し空ける
-        mediaRows: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
+        mediaRows: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
         lead: "崩れたブロックの隙間をすみかにすると言われているオオサンショウウオ。変形は「こわれ」ではなく、新しい使い道の始まりかもしれません。ワークショップでは、身体やへんてこな道具を使った日常の動きで、粘土のカップを変形させます。生まれたゆがみやでこぼこを、別のモノのすみかとして見つめ直しませんか？",
         topImages: [],
         sections: [
@@ -240,7 +240,6 @@ const worksData = [
                 text: [],
                 images: [
                     { src: "images/broken-cup/boards.jpg", caption: "" },
-                    { src: "images/broken-cup/pamphlet-0.jpg", caption: "日南町のオオサンショウウオと、そのすみかを紹介するパンフレット" },
                     { src: "images/broken-cup/pamphlet-1.jpg", caption: "" },
                     { src: "images/broken-cup/pamphlet-3.jpg", caption: "パンフレットより「WSのながれ」" },
                     { src: "images/broken-cup/pamphlet-2.jpg", caption: "パンフレットより「川のすみかのひみつ」" },
