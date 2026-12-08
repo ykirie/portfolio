@@ -37,6 +37,7 @@ const siteData = {
             "私が目指すのは、子どもから大人まで世代に関係なく「これは何だろう」「もっと見てみたい」と問いを持ちながら面白がり、新しい世界と出会える場づくりである。作品の技術や仕組みだけでなく、鑑賞者がどこに立ち何を感じ、どのように空間の中を進んでいくのかまで含めて考えながら、見たことのない体験を考え形にしていきたいと考えている。"
         ],
         // 経歴（新しい順）
+        // 書き方：年 ｜ “展示名” 会場, 都道府県
         history: [
             {
                 heading: "Education",
@@ -48,22 +49,22 @@ const siteData = {
             {
                 heading: "Exhibitions",
                 items: [
-                    { year: "2026", text: "発酵メディア研究ゼミ「てんてん、してん」出展作品『あわいの言葉』" },
-                    { year: "2026", text: "Future Ideations Camp Vol.9『オルタナティブイス』共同制作" },
-                    { year: "2025", text: "メディアなんでも展 出展作品『水の向こうの私』" }
+                    { year: "2026", text: "“発酵メディア研究ゼミ展 てんてん、してん” BaBaBa, 東京" },
+                    { year: "2026", text: "“Future Ideations Camp Vol.9” 東京芸術劇場, 東京" },
+                    { year: "2025", text: "“メディアなんでも展” 九州大学大橋キャンパス, 福岡" }
                 ]
             },
             {
                 heading: "Workshops",
                 items: [
-                    { year: "2026", text: "鳥取県日南町『壊れたカップはなにかのすみか？』企画・制作" }
+                    { year: "2026", text: "“にちなんいろフェス” 日南町役場, 鳥取" }
                 ]
             },
             {
                 heading: "Performances",
                 items: [
-                    { year: "2025", text: "AKASAKI『とろい』リリックビデオ ダンサー・ロトスコープアクター" },
-                    { year: "2025", text: "ozm_sis vol.2 ダンサー、Artist Cafe Fukuoka" }
+                    { year: "2025", text: "AKASAKI “とろい” リリックビデオ" },
+                    { year: "2025", text: "“ozm_sis vol.2” Artist Cafe Fukuoka, 福岡" }
                 ]
             }
         ]

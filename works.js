@@ -34,7 +34,7 @@
         year: "",
         materials: "",
         role: "",
-        exhibitions: [      // 展示・発表・受賞（1行に1つ。年の下に小さく並びます）
+        exhibitions: [      // 展示・発表・受賞（1行に1つ。“展示名” 会場, 都道府県 の形で）
             // "会場名「展示名」出展",
             // { text: "〇〇アワード 入選", url: "https://…" }   ← リンクを付けたいとき
         ],
@@ -71,7 +71,7 @@ const worksData = [
         materials: "iPad、紙、感熱プリンタ",
         role: "企画・制作・展示",
         exhibitions: [
-            "発酵メディア研究ゼミ「てんてん、してん」出展　BaBaBa／2026.11.28–29"
+            "“発酵メディア研究ゼミ展 てんてん、してん” BaBaBa, 東京"
         ],
         // 作品ページいちばん上（横幅いっぱい）と一覧のサムネイル
         thumbnail: "images/awai-no-kotoba/header.jpg",
