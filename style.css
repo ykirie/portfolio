@@ -414,7 +414,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 /* 文章のかたまり（左寄せ・幅は640pxまで） */
 .story-row {
     display: block;
-    max-width: 640px;
+    max-width: 880px;            /* 奥野さんのサイトと同じくらいの文章の幅 */
 }
 .story-row > div:empty { display: none; }
 
@@ -430,7 +430,9 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 .story-title .jp { display: block; }
 .story-title .en + .jp { margin-top: 2px; font-size: 14px; color: var(--strong); }
 .story-head .caption { margin: 0 0 28px; }
-.story-head .lead { max-width: 640px; }
+.story-head .lead { max-width: 880px; }
+/* リード文は書いた改行をそのまま使う（文の切れ目で改行する） */
+.lead p { white-space: pre-line; }
 
 /* 写真：横長は横幅いっぱい、縦長は画面の高さに収めて左寄せ */
 .story-media {
