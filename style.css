@@ -488,6 +488,21 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
     color: var(--text);
 }
 .story-sec-head .sec-title-en { font-size: var(--fs-small); }
+/* 01 仕組み以下は、見出しを押すと開く（aki-inomata.com の TEXTS ▶ のように） */
+summary.story-sec-head {
+    cursor: pointer;
+    list-style: none;
+    margin-bottom: 0;
+}
+summary.story-sec-head::-webkit-details-marker { display: none; }
+.story-sec-head .sec-arrow {
+    font-size: 9px;
+    color: var(--text);
+    transition: transform .2s;
+}
+details.story-sec[open] .sec-arrow { transform: rotate(90deg); }
+details.story-sec[open] > .story-row { margin-top: 14px; }
+summary.story-sec-head:hover .sec-title { opacity: .6; }
 .story-sec .story-media { margin-top: 32px; }
 /* 文章をまとめて読むので、章どうしの間は詰める */
 .story-sec { margin-top: 56px; }
@@ -548,7 +563,8 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 .story-images .story-media > .figure { display: block; width: 100%; }
 .story-images .story-media > .figure figcaption { display: block; }
 .story-images .story-media .figure img { width: 100%; max-height: none; }
-.story-split .story-sec { margin-top: 44px; }
+.story-split .story-sec { margin-top: 28px; }
+.story-split .story-head + .story-sec { margin-top: 44px; }
 .story-credits .credits { margin: 12px 0 0; padding: 0; border: 0; }
 .story-notes { margin-top: 32px; }
 .story-pager { margin-top: 64px; }

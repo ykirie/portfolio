@@ -230,20 +230,21 @@ function renderDetailStory(work) {
 
     // 文章：01〜03 をまとめて上に並べる
     const secHTML = sections.map((s, i) => `
-        <section class="story-sec" id="sec-${i + 1}">
+        <details class="story-sec" id="sec-${i + 1}">
+            <summary class="story-sec-head">
+                <span class="sec-num">${pad(i + 1)}</span>
+                <span class="sec-title">${esc(s.title)}</span>
+                ${s.titleEn ? `<span class="sec-title-en">${esc(s.titleEn)}</span>` : ""}
+                <span class="sec-arrow" aria-hidden="true">▶</span>
+            </summary>
             <div class="story-row">
-                <h2 class="story-sec-head">
-                    <span class="sec-num">${pad(i + 1)}</span>
-                    <span class="sec-title">${esc(s.title)}</span>
-                    ${s.titleEn ? `<span class="sec-title-en">${esc(s.titleEn)}</span>` : ""}
-                </h2>
                 <div class="sec-text">
                     ${(s.text || []).map(p => `<p>${esc(p)}</p>`).join("")}
                     ${(s.points || []).length ? `<ul class="points">${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
                     ${notesHTML(s)}
                 </div>
             </div>
-        </section>`).join("");
+        </details>`).join("");
 
     // 写真・動画：すべての章の写真を順番どおり下にまとめる
     // work.mediaRows で1行に並べる枚数を指定（例 [1, 2] → 1枚目を大きく、2・3枚目を横並び）。指定がない行は1枚ずつ
@@ -334,6 +335,7 @@ function fitStickyText(root) {
     };
     requestAnimationFrame(check);
     setTimeout(check, 500);
+    t.querySelectorAll("details").forEach(d => d.addEventListener("toggle", check));
     if (window.__stickyCheck) window.removeEventListener("resize", window.__stickyCheck);
     window.__stickyCheck = check;
     window.addEventListener("resize", check);
