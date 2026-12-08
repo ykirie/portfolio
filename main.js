@@ -228,6 +228,7 @@ function renderDetailStory(work) {
         ? `<div class="story-media ${cols === 2 ? "cols-2" : cols === 3 ? "cols-3" : ""}">${list.map(m => mediaHTML(m, alt)).join("")}</div>`
         : "";
 
+    // 文章：01〜03 をまとめて上に並べる
     const secHTML = sections.map((s, i) => `
         <section class="story-sec" id="sec-${i + 1}">
             <div class="story-row">
@@ -242,8 +243,24 @@ function renderDetailStory(work) {
                     ${notesHTML(s)}
                 </div>
             </div>
-            ${mediaBlock(s.images || [], `${name} ${s.title}`, s.cols)}
         </section>`).join("");
+
+    // 写真・動画：すべての章の写真を順番どおり下にまとめる
+    // work.mediaRows で1行に並べる枚数を指定（例 [1, 2] → 1枚目を大きく、2・3枚目を横並び）。指定がない行は1枚ずつ
+    const allMedia = sections.flatMap((s, i) => (s.images || []).map(m => ({ m, alt: `${name} ${s.title}` })));
+    const rowsSpec = work.mediaRows || [];
+    const mediaRows = [];
+    for (let k = 0, r = 0; k < allMedia.length; r++) {
+        const n = rowsSpec[r] || 1;
+        mediaRows.push(allMedia.slice(k, k + n));
+        k += n;
+    }
+    const mediaAll = allMedia.length ? `
+        <div class="story-media story-media-all">
+            ${mediaRows.map(row => row.length > 1
+                ? `<div class="media-row">${row.map(x => mediaHTML(x.m, x.alt)).join("")}</div>`
+                : mediaHTML(row[0].m, row[0].alt)).join("")}
+        </div>` : "";
 
     const galleryHTML = gallery.length ? `
         <section class="story-gallery">
@@ -279,6 +296,7 @@ function renderDetailStory(work) {
                 ${mediaBlock(top, name)}
                 ${secHTML}
                 ${(work.notes || []).length ? `<div class="story-row story-notes"><div></div>${notesHTML(work)}</div>` : ""}
+                ${mediaAll}
                 ${galleryHTML}
                 ${credits}
                 <nav class="pager story-pager">

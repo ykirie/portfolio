@@ -489,6 +489,10 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 }
 .story-sec-head .sec-title-en { font-size: var(--fs-small); }
 .story-sec .story-media { margin-top: 32px; }
+/* 文章をまとめて読むので、章どうしの間は詰める */
+.story-sec { margin-top: 56px; }
+/* 文章のあとにまとめて並べる写真 */
+.story-media-all { margin-top: 112px; }
 
 .story-label {
     color: var(--text);
@@ -652,7 +656,8 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
     .story-media { margin-top: 40px; gap: 20px; }
     .story-media .figure img { max-height: none; width: 100%; }
     .media-row { grid-template-columns: 1fr; }
-    .story-sec { margin-top: 64px; }
+    .story-sec { margin-top: 44px; }
+    .story-media-all { margin-top: 72px; }
     .story-sec .story-media { margin-top: 32px; }
     .story-media.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .story-gallery, .story-credits { margin-top: 72px; }
