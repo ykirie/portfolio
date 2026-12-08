@@ -406,6 +406,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 
 .story-body {
     max-width: calc(1200px + var(--side) * 2);
+    margin: 0 auto;              /* ページの中央にそろえる */
     padding: 0 var(--side) 45px;
 }
 
@@ -434,16 +435,26 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 .story-media {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
+    align-items: center;         /* 写真は列の中央にそろえる */
+    gap: 32px;
     margin-top: 56px;
 }
-.story-media .figure { width: 100%; }
+/* 写真の幅にキャプションを合わせる（写真の左端とキャプションがそろう） */
+.story-media > .figure {
+    display: table;
+    max-width: 100%;
+}
+.story-media > .figure figcaption {
+    display: table-caption;
+    caption-side: bottom;
+}
 .story-media .figure img {
     width: auto;
     max-width: 100%;
     max-height: 88vh;
 }
+.story-media > .figure.is-video { display: block; width: 100%; }
+.story-media > .figure.is-video figcaption { display: block; }
 .story-media .figure .video { width: 100%; }
 .story-media.cols-2,
 .story-media.cols-3 { display: grid; gap: 24px 17px; }

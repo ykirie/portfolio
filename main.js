@@ -53,7 +53,7 @@ function mediaHTML(item, alt) {
     const obj = typeof item === "string" ? { src: item } : (item || {});
     const caption = obj.caption ? `<figcaption>${esc(obj.caption)}</figcaption>` : "";
     if (obj.video) {
-        return `<figure class="figure"><div class="video"><iframe src="${esc(obj.video)}" title="${esc(alt)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${caption}</figure>`;
+        return `<figure class="figure is-video"><div class="video"><iframe src="${esc(obj.video)}" title="${esc(alt)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${caption}</figure>`;
     }
     const media = obj.src
         ? `<img src="${esc(obj.src)}" alt="${esc(alt)}" loading="lazy">`
