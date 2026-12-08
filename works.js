@@ -1,0 +1,486 @@
+// --- 作品データ ---
+// 作品を増やすときは、下の「コピー用」をまるごとコピーして、
+// worksData の [ のすぐ下に貼り、/* と */ の行を消して書き換えます。
+// 一覧には上から順に、3列で並びます。
+//
+// type（作品の種類）：一覧の絞り込みと作品ページに表示されます。
+//   1つなら type: "Prototype"、複数なら type: ["Artwork", "Exhibition"] のように書きます。
+//   使う種類は site_data.js の workTypes に並べておきます。
+//
+// 画像の書き方：
+//   "images/work01/01.jpg"                       … 同じフォルダ内の画像
+//   { src: "images/work01/01.jpg", caption: "…" } … キャプション付き
+//   { video: "https://www.youtube.com/embed/…" }  … YouTube / Vimeo の埋め込み
+//   ""                                           … 空にすると灰色の仮画像（作成中に便利）
+//
+// 作品ページのしくみ：
+//   左の列 … タイトル / 種類・年・素材・役割 / リード文 / 01, 02, 03 … の文章 / クレジット
+//   右の列 … topImages（全体写真）→ セクションごとの写真
+//   ※ site_data.js の detailLayout が "story"（初期設定）のときは縦1列：
+//     thumbnail（横幅いっぱい）→ タイトル・概要 → topImages → 01 文章 → その写真 → 02 … → gallery
+//   gallery … 最後にまとめて並べる写真（どちらの配置でも一番最後に出ます）
+//   各セクションで使えるもの：
+//     text   … 説明文（段落ごとに配列）
+//     points … 箇条書き（なくてもOK）
+//     images … 写真（右の列に縦に並びます）
+//     cols: 2  … 写真を2列に並べたいとき（3列なら cols: 3）
+
+/* ===== コピー用（空の作品） =====
+    {
+        id: "work00",
+        titleEn: "",
+        title: "",
+        type: "Artwork",
+        year: "",
+        materials: "",
+        role: "",
+        venue: "",          // 展示・ワークショップ・公演の名前、会場、日付
+        thumbnail: "",
+        lead: "",
+        topImages: [""],
+        gallery: [],        // 最後にまとめて並べる写真（3列）
+        sections: [
+            { title: "背景", titleEn: "Background", text: [""], images: [] },
+            { title: "コンセプト", titleEn: "Concept", text: [""], images: [] },
+            { title: "仕組み", titleEn: "System", text: [""], points: [], images: [] },
+            { title: "制作プロセス", titleEn: "Process", text: [""], images: [] },
+            { title: "展示", titleEn: "Exhibition", text: [""], images: [] }
+        ],
+        credits: []
+    },
+===== ここまで ===== */
+
+// ※ 画像は今は Adobe Portfolio のサーバー（cdn.myportfolio.com）から読み込んでいます。
+//   Adobe Portfolio を解約すると表示されなくなるので、公開までに
+//   元の画像を images/ フォルダに入れて、パスを書き換えてください。
+const CDN = "https://cdn.myportfolio.com/ee3eead9-6124-4c34-b31e-4d339fdc8d2f/";
+
+const worksData = [
+    {
+        id: "awai-no-kotoba",
+        titleEn: "",
+        title: "あわいの言葉",
+        type: ["Artwork", "Exhibition"],
+        year: "2026",
+        materials: "",
+        role: "",
+        thumbnail: CDN + "b2764150-192e-4740-bf00-0bd3e7085494_rwc_0x344x2806x2194x2806.jpg?h=f1e3892530c02a9e540b5624f07b08fb",
+        lead: "私が一度しか過ごしていない一日に、いくつの題名がつくだろう。『あわいの言葉』は、自分で書いた日記に、初めて読むような気持ちで出会い直したいと考えて制作した。私の過去の日記をAIが少し離れた視点から語り直し、題名のない短い読み物が届く。",
+        topImages: [
+            CDN + "96cdd2ac-1a2f-44c4-9ca1-73f1159b1f00_rw_1920.jpg?h=dd8597efd3a1ac139cdde908c234a254",
+            CDN + "7d9164aa-9881-442b-a1a5-a0d16ae553a3_rw_1920.jpg?h=2dd67892107f80831f704c2cb98bf317"
+        ],
+        sections: [
+            {
+                title: "背景",
+                titleEn: "Background",
+                text: [
+                    "「自分で書いたはずの日記に、初めての気持ちで出会い直したい」",
+                    "あの頃は失敗だと思っていたことも、今なら少し違う気持ちで読めるかもしれない。反対に、当時は何気なく書いたひと言に、今の自分が立ち止まることもある。『あわいの言葉』は、時間がたったからこそ生まれる、そうした読み方の変化を残す作品です。"
+                ],
+                images: []
+            },
+            {
+                title: "仕組み",
+                titleEn: "System",
+                text: [
+                    "過去の日記は、AIによって少し離れた視点から語り直され、題名のない短い読み物として届きます。誰かの話のように読んでいるうちに、ふと、そこに昔の自分を見つける。そのとき心に残ったことを、今の私があとがきとして一行添えます。",
+                    "題名が生まれるのは、そのあとです。あの日書いた言葉と、今日になって書けた言葉の両方が、その一冊の名前になります。"
+                ],
+                images: []
+            },
+            {
+                title: "展示",
+                titleEn: "Exhibition",
+                text: [
+                    "展示では、来場者が心に残ったことを一行のあとがきとして添える。もとの日記と、その人が今日書いた一行。その両方がそろって、初めて題名が生まれる。",
+                    "来場者はその題名を栞に刷り、日記帳のもとの日付に挟む。同じページに違う題名の栞が重なるたび、私自身も、自分の一日をほかの誰かの読み方で読み返せる。"
+                ],
+                images: [
+                    { src: CDN + "37e11f7a-e3ab-448d-8d4b-e3c0b1ac4b07_rw_1920.JPG?h=84fda4391123b3fc54d184a0eea16f2f", caption: "実際に展示を行った様子「てんてん、してん」" },
+                    { src: CDN + "ced0c634-d29f-49e9-b194-269d3c9e2856_rw_1920.JPG?h=097526da3acdeb53ff6a3f2c0ad844a2", caption: "実際に展示を行った様子「てんてん、してん」" }
+                ]
+            }
+        ],
+        credits: []
+    },
+
+    {
+        id: "alternative-isu",
+        titleEn: "",
+        title: "オルタナティブイス by CCBT camp",
+        type: ["Artwork", "Exhibition"],
+        year: "2026",
+        materials: "",
+        role: "共同制作",
+        thumbnail: CDN + "ac5d389c-8ff9-4c66-8149-637f8b3bc096_rw_1920.jpg?h=e569b2e28982514ab7ffce0f116e6620",
+        lead: "",
+        topImages: [
+            CDN + "ac5d389c-8ff9-4c66-8149-637f8b3bc096_rw_1920.jpg?h=e569b2e28982514ab7ffce0f116e6620",
+            CDN + "6832c53d-5028-45d5-acb5-0c468ed35c99_rw_1920.jpg?h=36319e1791f639d95ae8388f3bfa1cd1"
+        ],
+        sections: [
+            {
+                title: "コンセプト",
+                titleEn: "Concept",
+                text: [
+                    "公園や広場のようなパブリックスペースに座ると、都市のなかに小さなプライベートスペースが生まれる。しかしそのあわいは、あまりに脆い。隣に誰かが座れば伝わる体温、どこかから聞こえくる音。気配に触れられた身体は揺らぎ、私と他者のあわいが少しずつ押し広げられていく。",
+                    "立ち去ることも追い払うこともできない椅子の上で、介入されると同時に介入してもいる、関係性のせめぎあいに身を置く。プライベートは共存するのか。体験者もまた、誰かにとっての他者かもしれない。",
+                    "立ち上がったあとに残るのは、誰のものともつかない痕跡だけ。次にパブリックスペースで腰を下ろすとき、隣の席との関係は、どのようになっているだろうか。"
+                ],
+                images: [
+                    CDN + "fe9c6bb0-c09b-43f0-99af-afc9a1c77bde_rw_1920.jpg?h=55dc278b4aba7e1417dad55600959cb2",
+                    CDN + "6de0cfb4-4a45-4dea-a263-cb2bf2163388_rw_1920.jpg?h=4a627b5f06e5a6fc5c7271a76a2e58b8"
+                ]
+            }
+        ],
+        credits: [
+            { label: "Members", value: "貝ヶ石奈美 / Kaigaishi Nami、八木勇城 / Yagi Isaki、山本桐依 / Yamamoto Kirie、林文萱 / Lin Wenxuan、watakou" }
+        ]
+    },
+
+    {
+        id: "broken-cup",
+        titleEn: "",
+        title: "壊れたカップはなにかのすみか？",
+        type: "Workshop",
+        year: "2026",
+        materials: "",
+        role: "企画・制作",
+        thumbnail: CDN + "cd3f68f1-a886-4cc2-9f9f-47e93a6a098e_rwc_0x116x1071x837x1071.jpg?h=5d1f527b8ef3c70787c00737a0a18fb3",
+        lead: "",
+        topImages: [
+            CDN + "3753411b-19d0-4644-a8d8-e9e5e3890dd4_rw_1200.jpg?h=be8e5115f3f22d7381d936f1e7deecc6"
+        ],
+        gallery: [
+            CDN + "94cc4b24-1aca-49c3-96ea-a13a0a1b9f9a_rw_1920.jpg?h=08cc1c6abc6c8901ed6d64be669356ef",
+            CDN + "56fa3b28-32b3-45d6-9573-6769410c87f0_rw_1920.jpg?h=5181fab232ade42f7519eedb1b20985b",
+            CDN + "bc9391f3-0493-4c46-aabf-cb898a762ebb_rw_1920.jpg?h=095b7ae12ec4a524957151270ac9b732"
+        ],
+        sections: [
+            {
+                title: "背景",
+                titleEn: "Background",
+                text: ["【書くこと】元サイトに説明文がなかったので空けてあります。どんな問いから生まれたワークショップか。"],
+                images: []
+            },
+            {
+                title: "プログラム",
+                titleEn: "Program",
+                text: ["【書くこと】参加者・当日の流れ・参加者がつくったもの。"],
+                images: []
+            },
+            {
+                title: "パンフレット",
+                titleEn: "Pamphlet",
+                text: ["パンフレット制作"],
+                cols: 2,
+                images: [
+                    CDN + "2920621a-72c4-4def-9777-23a3b96deac8_rw_1920.png?h=0c9f8c1f21392870bd99e56eab59fbaa",
+                    CDN + "a28415f2-c5cd-43f1-9453-75e181385a16_rw_1920.png?h=cba562a136e9a0e93815e696e4edd66f",
+                    CDN + "61ebcaf7-045e-4438-8230-6c86a3a14c7a_rw_1920.png?h=cff2cd670b2a2e2779aceaed8ff750f0",
+                    CDN + "229fb79e-05a3-40d1-8fc7-e247aef86e3c_rw_1920.png?h=49e78bd6ace5e611bd0bad14ad631535"
+                ]
+            }
+        ],
+        credits: [
+            { label: "企画・制作", value: "早稲田大学大学院 基幹理工学研究科 橋田朋子研究室　山本桐依、大山晴生、本田亮斗" }
+        ]
+    },
+
+    {
+        id: "dekoboko-shoes",
+        titleEn: "",
+        title: "でこぼこ靴で街を歩く",
+        type: "Workshop",
+        year: "2026",
+        materials: "",
+        role: "",
+        thumbnail: CDN + "717d0d12-16d5-490e-81a8-8795833f936b_rwc_0x188x583x455x583.jpg?h=59e9abdc30b72e5156960bbfd1d10904",
+        lead: "オオサンショウウオが好む凸凹した環境を人間のスケールで取り出し、「歩く」ことを通して彼らの感覚を追体験するワークショップのアイデア（プロトタイプ段階）。",
+        topImages: [
+            { src: CDN + "95e496ba-5fda-432c-bf64-d838b6c8936b_rw_600.jpg?h=f02aaecae3477fd1956fd4f81b5aa59a", caption: "イメージ図" }
+        ],
+        sections: [
+            {
+                title: "背景",
+                titleEn: "Background",
+                text: [
+                    "本企画は、ある町を対象とした研究室企画のワークショップアイデア出しで考えたプロトタイプ段階のもの。町おこしとして、「地元のいつも見落としがちな魅力を発見してもらう」という大きなテーマの中で、その魅力の一つとしてオオサンショウウオを取り上げた。"
+                ],
+                images: []
+            },
+            {
+                title: "コンセプト",
+                titleEn: "Concept",
+                text: [
+                    "そしてただ、彼らのどこかの感覚器官を取り上げて模倣するのではなく、感覚自体の追体験を行うことで人間がだれかの生き方や生活を想像するという体験を目指す。",
+                    "オオサンショウウオは、人間が作った平らな坂は滑ってしまって登ることが難しい。その代わり、石の隙間だったり川岸の隙間などの凸凹した環境の中で快適に過ごしている。",
+                    "私たちが彼らの気持ちになって過ごすために、日常の動き「歩く」に注目してみることにした。コンクリートの平らな地面ではなく、凸凹している自然の方へ勝手に足が向かってしまうような、そんな歩き方はできないのか。自然物のでこぼこ感を好む彼らの趣向を人間スケールで取り出して体験する。"
+                ],
+                images: []
+            }
+        ],
+        credits: []
+    },
+
+    {
+        id: "touch-leaves",
+        titleEn: "",
+        title: "葉っぱを触ってみる",
+        type: "Prototype",
+        year: "2026",
+        materials: "",
+        role: "",
+        thumbnail: CDN + "b2ff5c65-c302-432a-a390-9cdf846292d3_rw_1920.png?h=b4fee615b173c3929afe3cb0cf540b16",
+        lead: "本プロトタイプは、葉っぱの表面をさまざまな素材で削ってみると、、、という始まりから、【元サイトの文章がここで途切れています。続きを書いてください】",
+        topImages: [],
+        sections: [
+            {
+                title: "実験",
+                titleEn: "Experiments",
+                text: ["【書くこと】どんな素材で、何を試したか。"],
+                images: [
+                    { src: CDN + "b2ff5c65-c302-432a-a390-9cdf846292d3_rw_1920.png?h=b4fee615b173c3929afe3cb0cf540b16", caption: "葉っぱをやすりで削ってみると繊維が入り込み、クレヨンのように色が写る。" },
+                    { src: CDN + "296a30f7-49ee-4e1c-b81f-99e35c9fd8c8_rw_1200.jpg?h=60e2adfcbeb874dd220f2ed185db1110", caption: "葉っぱをブラシで削ってみる" },
+                    { src: CDN + "289d7a7b-f7b8-42cf-ac60-5e887d78238e_rw_1920.jpeg?h=d8e65098523a1352b9019dcfc48875fd", caption: "水で濡らすと三角部分だけ色がつく" }
+                ]
+            }
+        ],
+        credits: []
+    },
+
+    {
+        id: "mirror",
+        titleEn: "",
+        title: "心の奥が映し出される鏡",
+        type: "Prototype",
+        year: "2026",
+        materials: "",
+        role: "",
+        thumbnail: CDN + "381dfd6e-571f-408d-9366-ffeafccf5d1b_rwc_0x59x1197x935x1197.png?h=8fedcc9cb0f641ba75022a808033ad52",
+        lead: "本プロトタイプは、鏡を見る行為により、自分自身の感情が自然にうつしだされる体験を設計したものである。",
+        topImages: [
+            { src: CDN + "85f36d0b-f3f7-4a7b-bf77-93a42d0511cb_rw_1200.png?h=344de7765237d6512b6ecddb49042f39", caption: "実際に使用している例" }
+        ],
+        sections: [
+            {
+                title: "背景",
+                titleEn: "Background",
+                text: [
+                    "鏡を見ている時、目に見える汚れが実体の汚れなのか、鏡の汚れなのかがわからない、境界の曖昧さを感じていた。",
+                    "実験をしていくうちに、鏡に水がついた時実際に体を流れているように涼しく感じる人がいる一方で、汗をかいているような感覚になる人もいた。このように鏡に付着した模様は、その見える情報を自分ごとに捉えてしまうことがある。"
+                ],
+                images: []
+            },
+            {
+                title: "コンセプト",
+                titleEn: "Concept",
+                text: [
+                    "そしてその中でも、鑑賞者の精神状態によってその見え方は変わっていくのではないかと考えた。時には涙に、時には汗に、時には流れる水滴に、見る人によって体験が変わる面白さを伝えたい。"
+                ],
+                images: []
+            }
+        ],
+        credits: []
+    },
+
+    {
+        id: "wave-boundary",
+        titleEn: "WAVE BOUNDARY",
+        title: "水の向こうの私",
+        type: ["Artwork", "Exhibition"],
+        year: "2025",
+        materials: "water, half mirror, camera, projector",
+        role: "",
+        thumbnail: CDN + "421d6231-5251-4e95-ac88-5e94b5550345_rw_1920.jpg?h=784dac15023e56e88c84745e11e7a0f0",
+        lead: "水とハーフミラー、カメラ、プロジェクターを用いて、自己像が複数の時間と層を持って重なって現れる状況を表現したインスタレーション。",
+        topImages: [
+            { video: "https://www-ccv.adobe.io/v1/player/ccv/Jznyd6zkNIp/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "展示の様子" },
+            { video: "https://www-ccv.adobe.io/v1/player/ccv/CE9BNQWEemk/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View" }
+        ],
+        sections: [
+            {
+                title: "背景",
+                titleEn: "Background",
+                text: [
+                    "水面に映る自分の像は、鏡のようにそこにある一方で、波紋によって簡単に揺らぎ、不確かなものにもなる。",
+                    "幼い頃水たまりをのぞきこんだときに、少しの揺れで自分ではない何かが写っているように感じられる瞬間があった。そしてそれを見た時、少し怖いような、でも綺麗なといった不思議な感覚を覚えた記憶が今も残っている。そこから、自分と自分ではないものの境界が揺らぐ場所に興味を持つようになった。"
+                ],
+                images: []
+            },
+            {
+                title: "仕組み",
+                titleEn: "System",
+                text: [
+                    "この作品では、水とハーフミラー、カメラ、プロジェクターを用いて、自己像が複数の時間と層を持って重なって現れる状況を表現した。",
+                    "水と鏡によって揺らぐ反射像、ハーフミラー越しに捉えられる身体、そして少し前の自分の動きが投影として重なり合うことで、現在の自分の手、反射された自分の手、過去の動きの痕跡の映像を同時に見ることができる。"
+                ],
+                images: [
+                    { src: CDN + "421d6231-5251-4e95-ac88-5e94b5550345_rw_1920.jpg?h=784dac15023e56e88c84745e11e7a0f0", caption: "水に映像（光）を投影することによって生まれる反射光のゆらめき" },
+                    { src: CDN + "422e8d7b-8809-4773-b7fd-4d380318283e_rw_1920.png?h=d1091d08ff9621ca26d70c559696c51e", caption: "システム概要図" }
+                ]
+            },
+            {
+                title: "コンセプト",
+                titleEn: "Concept",
+                text: [
+                    "私はこの作品を通して、自分の動きが空間の中に痕跡として残りつづける感覚や、自己像が一つに定まらず揺れ続ける感覚を体験として立ち上げる、という試みを行った。",
+                    "像を見ることは単に自分を見ることではなく、むしろ自分の輪郭が曖昧になっていく過程を見ることでもある。その不確かさに触れることを通して、身体と像、現在と過去、自分と自分ではないものの境界についてさらに考えることにつながるだろう。"
+                ],
+                images: []
+            }
+        ],
+        credits: []
+    },
+
+    {
+        id: "akasaki-actor",
+        titleEn: "AKASAKI - とろい",
+        title: "AKASAKI - とろい ＜Actor＞",
+        type: "Performance",
+        year: "2025",
+        materials: "",
+        role: "Actor",
+        thumbnail: CDN + "c3f2a22b-3e9c-49db-8ea3-38d9c596f3f9_rw_1920.jpeg?h=adc8d27aefdbc85207de79d00deabace",
+        lead: "【書くこと】元サイトに説明文がなかったので空けてあります。どんな作品に、どんな役で出演したか。",
+        topImages: [
+            { video: "https://www.youtube.com/embed/BLthD0waKH0" }
+        ],
+        gallery: [
+            CDN + "c3f2a22b-3e9c-49db-8ea3-38d9c596f3f9_rw_1920.jpeg?h=adc8d27aefdbc85207de79d00deabace",
+            CDN + "178cbe9a-5f1d-4a27-8f4f-d5ae0fcab819_rw_1920.jpeg?h=f63baf5a8ab6c1f3dd2df6e916ce715b",
+            CDN + "c0948276-2506-40de-8c92-1ae847ce4458_rw_1920.jpeg?h=61228137874972d5031b7aec7dc2181f",
+            CDN + "d3e3e9fe-c132-4cd3-b760-58f4956005ed_rw_1920.jpeg?h=2f37f482b691e245597b3e193a0f5ee7",
+            CDN + "9ff04b54-b92e-4809-82b1-3eb809a7b05d_rw_1920.jpeg?h=70e15915b351f7988a7d62d151773244",
+            CDN + "baf7a087-6794-4c01-8b5b-1928075ee22d_rw_1920.jpeg?h=051b87c439eddbb4507ba9aedf34e356"
+        ],
+        sections: [],
+        credits: []
+    },
+
+    {
+        id: "ozm-sis-02",
+        titleEn: "OZM_SIS Vol.02",
+        title: "",
+        type: "Performance",
+        year: "2025",
+        materials: "",
+        role: "Dancer",
+        thumbnail: CDN + "1045b201-3fb6-48c3-a852-46e32fe97736_rwc_472x0x2261x1768x2261.png?h=f54324f08023c5783e1e95f057fe80ae",
+        lead: "ダンサーとして、身体の動きからリアルタイムに映像を生成するパフォーマンスプロジェクトに参加した。映像を司るVJと、身体を司るダンサーが互いに反応し合いながら、その場で変化し続ける空間表現をつくる試み。",
+        topImages: [
+            { video: "https://www.youtube.com/embed/Y7insDEBOO4?list=PLmxz7z2JTVzXsFllX0cdyZmLnxeDdrIgU" },
+            CDN + "f15eca3d-0be0-4dd0-a6c1-975b21a29976_rw_1920.jpeg?h=6fe6df95b530974cc2e1e896d09ed2a4"
+        ],
+        sections: [
+            {
+                title: "構成",
+                titleEn: "Structure",
+                text: [
+                    "パフォーマンスは、初めに音だけが流れる状態から始まる。ダンサーは鑑賞者が座る空間の中を縫うように動き始め、鑑賞者の中に演者が混ざり込むことで、「見る人」と「見られる人」の境界が少しずつ曖昧になっていく。"
+                ],
+                images: [
+                    CDN + "4ab5d990-d98b-4546-917f-01f2f0da9d2e_rw_1920.jpeg?h=0a2883fd9b59eb1eb9e83ce271e14ace",
+                    CDN + "b8cb527d-9bf3-4fae-9e80-13747755fe92_rw_1920.jpeg?h=681152ddbc37550f280dcf9f6cfbc737"
+                ]
+            },
+            {
+                title: "コンセプト",
+                titleEn: "Concept",
+                text: [
+                    "身体の動きは映像に影響を与え、映像の変化はまたダンサーの動きや空間の印象に影響を与える。この作品では、ダンサー、VJ、音、映像、鑑賞者の反応が相互に関わり合うことで、表現が固定されず、その場だけの今しかない表現の誕生を全員で作り上げる。",
+                    "鑑賞者も単に作品を見る存在ではなく、空間の中にいることで表現の一部となる。"
+                ],
+                images: [
+                    CDN + "5a62e41c-516b-42da-8cdf-44fcad624bde_rw_1200.jpeg?h=a87485ec17475456e07f99db07023739"
+                ],
+            }
+        ],
+        credits: [
+            { label: "Dancer", value: "山本桐依" },
+            { label: "VJ", value: "上手勇輝" },
+            { label: "DJ", value: "後藤汰誓" }
+        ]
+    },
+
+    {
+        id: "time-edge",
+        titleEn: "time edge",
+        title: "",
+        type: "Prototype",
+        year: "2024",
+        materials: "Processing",
+        role: "",
+        thumbnail: CDN + "c00ee6fe-9176-4407-9b47-e934dabbd2cf_rwc_241x0x2041x1596x2041.png?h=89221770c3de5fcaea6d66bb97b765af",
+        lead: "【書くこと】元サイトに説明文がなかったので空けてあります。2つの映像実験に共通するテーマ。",
+        topImages: [],
+        sections: [
+            {
+                title: "過去の自分と出会える輪郭",
+                titleEn: "Processing",
+                text: ["【書くこと】この実験で試したこと。"],
+                images: [
+                    { video: "https://www-ccv.adobe.io/v1/player/ccv/Q2MZWRzq9DY/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View" }
+                ]
+            },
+            {
+                title: "ドット化する自分",
+                titleEn: "Processing",
+                text: ["【書くこと】この実験で試したこと。"],
+                images: [
+                    { video: "https://www-ccv.adobe.io/v1/player/ccv/Nm3EwgYmt8Y/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View" }
+                ]
+            }
+        ],
+        credits: []
+    },
+
+    {
+        id: "melodic-creator",
+        titleEn: "Melodic Creator",
+        title: "",
+        type: "Prototype",
+        year: "2024",
+        materials: "Processing, Arduino, M5Stick",
+        role: "",
+        thumbnail: CDN + "837bc66c-add7-4b16-a3f1-0b8eb25dc1cd_rw_1200.png?h=248283578c048aecea9bf2795ceaa1f3",
+        lead: "デバイスの傾きによって画面上の点を動かし、生成されたイラストに触れることで音と視覚効果が生まれる演奏体験を制作。",
+        topImages: [
+            CDN + "837bc66c-add7-4b16-a3f1-0b8eb25dc1cd_rw_1200.png?h=248283578c048aecea9bf2795ceaa1f3",
+            { video: "https://www-ccv.adobe.io/v1/player/ccv/JyR65EV5ZyL/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View" }
+        ],
+        sections: [
+            {
+                title: "仕組み",
+                titleEn: "System",
+                text: [
+                    "画面上に現れるイラストは、生成されるたびに位置や色が変化するため、同じ操作をしても毎回異なる音が生まれる。"
+                ],
+                points: [
+                    "Processing + Arduino で制作",
+                    "M5Stick を入力とし、Arduino を通じて Processing に動作の加速度や傾きの情報を送信"
+                ],
+                images: []
+            },
+            {
+                title: "コンセプト",
+                titleEn: "Concept",
+                text: [
+                    "この作品で目指したのは、ゲームのように正解やゴールを達成する体験ではなく、偶然生まれる音や動きを楽しみながら、その場にいる人同士がゆるやかに関わっていく体験である。",
+                    "操作する人は、音を正確に鳴らす演奏者というよりも、画面の中の図形と出会いながら、音や映像の変化を探っていく存在になる。"
+                ],
+                images: []
+            },
+            {
+                title: "展望",
+                titleEn: "Next",
+                text: [
+                    "今後は、複数人が同時に参加し、それぞれの操作によって生まれる音や視覚効果が重なり合うことで、一人ではつくれない即興的な演奏空間へと発展させたいと考えている。"
+                ],
+                images: []
+            }
+        ],
+        credits: []
+    }
+];

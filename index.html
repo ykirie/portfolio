@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ★ 検索結果に出るタイトルと説明文（自分の名前に書き換える） -->
+  <title>YOUR NAME</title>
+  <meta name="description" content="YOUR NAME のポートフォリオサイト。">
+
+  <!-- ★ SNSでシェアされたときの表示 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YOUR NAME">
+  <meta property="og:description" content="YOUR NAME のポートフォリオサイト。">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- フォントは OS 標準のゴシック（Macはヒラギノ）を使うので、読み込みは不要です -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 上部の固定ヘッダー -->
+  <header class="header">
+    <a href="./" class="logo" data-link="works" id="logo"></a>
+    <button class="menu-toggle" aria-label="メニュー" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav"></nav>
+  </header>
+
+  <main class="main">
+    <!-- 作品一覧（3列グリッド） -->
+    <section class="view" id="view-works" aria-label="Works"></section>
+
+    <!-- 作品ページ（左：タイトル・情報・テキスト／右：写真） -->
+    <section class="view" id="view-detail" aria-label="Work detail" hidden></section>
+
+    <!-- プロフィール -->
+    <section class="view" id="view-profile" aria-label="Profile" hidden></section>
+
+    <!-- 連絡先 -->
+    <section class="view" id="view-contact" aria-label="Contact" hidden></section>
+  </main>
+
+  <footer class="footer"><small id="copyright"></small></footer>
+
+  <!-- データ → 表示の順に読み込む -->
+  <script src="site_data.js"></script>
+  <script src="works.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+// --- 表示を組み立てるファイル ---
+// ふだん書き換えるのは site_data.js と works.js だけで大丈夫です。
+//
+// URLの形：
+//   ./                → 作品一覧
+//   ./?id=work01      → 作品ページ
+//   ./?page=profile   → プロフィール
+//   ./?page=contact   → 連絡先
+// 1枚のHTMLの中で表示を切り替えるので、GitHub Pages や Vercel にそのまま置けます。
+
+const BASE_TITLE = document.title;
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (typeof siteData === "undefined" || typeof worksData === "undefined") {
+        console.error("site_data.js または works.js が読み込まれていません。");
+        return;
+    }
+    renderHeader();
+    renderWorksList();
+    renderProfile();
+    renderContact();
+    bindInternalLinks(document);
+    setupMenu();
+    route(false);
+    window.addEventListener("popstate", () => route(false));
+});
+
+/* ---------- 小さな道具 ---------- */
+
+// 文字をHTMLとして安全に入れるための変換
+function esc(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+// type は "Artwork" でも ["Artwork", "Exhibition"] でもOK。いつも配列で返す
+function typesOf(work) {
+    if (!work.type) return [];
+    return Array.isArray(work.type) ? work.type : [work.type];
+}
+
+function pad(n) {
+    return String(n).padStart(2, "0");
+}
+
+// 写真・動画1つ分のHTML。src が空なら灰色の仮画像を出す
+function mediaHTML(item, alt) {
+    const obj = typeof item === "string" ? { src: item } : (item || {});
+    const caption = obj.caption ? `<figcaption>${esc(obj.caption)}</figcaption>` : "";
+    if (obj.video) {
+        return `<figure class="figure"><div class="video"><iframe src="${esc(obj.video)}" title="${esc(alt)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${caption}</figure>`;
+    }
+    const media = obj.src
+        ? `<img src="${esc(obj.src)}" alt="${esc(alt)}" loading="lazy">`
+        : `<div class="ph" aria-hidden="true"><span>Image</span></div>`;
+    return `<figure class="figure">${media}${caption}</figure>`;
+}
+
+/* ---------- ヘッダー ---------- */
+
+function pageHref(page) {
+    return page === "works" ? "./" : `?page=${page}`;
+}
+
+function renderHeader() {
+    document.getElementById("logo").textContent = siteData.name;
+    document.getElementById("copyright").textContent = siteData.copyright;
+
+    const items = (siteData.menu || []).map(m =>
+        `<li><a href="${pageHref(m.page)}" data-link="${esc(m.page)}">${esc(m.label)}</a></li>`
+    ).join("");
+    const insta = siteData.instagram ? `
+        <a class="insta" href="${esc(siteData.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/>
+            </svg>
+        </a>` : "";
+    document.getElementById("nav").innerHTML = `<ul class="nav-list">${items}</ul>${insta}`;
+}
+
+function setupMenu() {
+    const btn = document.querySelector(".menu-toggle");
+    btn.addEventListener("click", () => {
+        const open = document.body.classList.toggle("menu-open");
+        btn.setAttribute("aria-expanded", open);
+    });
+}
+
+function closeMenu() {
+    document.body.classList.remove("menu-open");
+    document.querySelector(".menu-toggle").setAttribute("aria-expanded", "false");
+}
+
+/* ---------- 作品一覧（3列グリッド） ---------- */
+
+function renderWorksList() {
+    // 種類の絞り込みボタン（ALL / Artwork / Workshop …）
+    const types = (siteData.workTypes || []).filter(t => worksData.some(w => typesOf(w).includes(t)));
+    const filter = types.length ? `
+        <ul class="filter">
+            <li><button type="button" class="is-active" data-type="all">All</button></li>
+            ${types.map(t => `<li><button type="button" data-type="${esc(t)}">${esc(t)}</button></li>`).join("")}
+        </ul>` : "";
+
+    const html = worksData.map(w => `
+        <li data-types="${esc(typesOf(w).join("|"))}">
+            <a class="card" href="?id=${esc(w.id)}" data-work="${esc(w.id)}">
+                <div class="card-img">${
+                    w.thumbnail
+                        ? `<img src="${esc(w.thumbnail)}" alt="${esc(w.titleEn || w.title)}" loading="lazy">`
+                        : `<div class="ph" aria-hidden="true"><span>Image</span></div>`
+                }</div>
+                <p class="card-title ${w.titleEn ? "is-en" : ""}">${esc(w.titleEn || w.title)}</p>
+                <p class="card-year">${esc(w.year)}${typesOf(w).length ? `<span class="card-type">${typesOf(w).map(esc).join(" / ")}</span>` : ""}</p>
+            </a>
+        </li>
+    `).join("");
+
+    const view = document.getElementById("view-works");
+    view.innerHTML = `${filter}<ul class="grid">${html}</ul>`;
+
+    view.querySelectorAll(".filter button").forEach(btn => btn.addEventListener("click", () => {
+        const t = btn.dataset.type;
+        view.querySelectorAll(".filter button").forEach(b => b.classList.toggle("is-active", b === btn));
+        view.querySelectorAll(".grid > li").forEach(li => {
+            li.hidden = t !== "all" && !li.dataset.types.split("|").includes(t);
+        });
+    }));
+}
+
+/* ---------- 作品ページ（左：概要と目次／右：番号付きセクション） ---------- */
+
+function renderDetail(work) {
+    // site_data.js の detailLayout で作品ページの配置を切り替え
+    //   "story"   … 上から順に読む縦1列（背景 → 写真 → コンセプト → 写真 … → 最後にギャラリー）
+    //   "columns" … 左に文章、右に写真の2列
+    if ((siteData.detailLayout || "story") === "story") return renderDetailStory(work);
+    return renderDetailColumns(work);
+}
+
+/* ---------- 作品ページ：縦1列（story） ---------- */
+function renderDetailStory(work) {
+    const sections = work.sections || [];
+    const name = work.titleEn || work.title;
+    // メイン写真（サムネイル）と同じ写真は、すぐ下で重複しないように外す
+    const srcOf = m => typeof m === "string" ? m : (m && m.src) || "";
+    const top = (work.topImages || []).filter(m => !work.thumbnail || srcOf(m) !== work.thumbnail);
+    const gallery = work.gallery || [];
+
+    // いちばん上の横幅いっぱいの写真（サムネイルを使う）
+    const hero = work.thumbnail
+        ? `<div class="story-hero"><img src="${esc(work.thumbnail)}" alt="${esc(name)}"></div>`
+        : `<div class="story-hero"><div class="ph" aria-hidden="true"><span>Image</span></div></div>`;
+
+    const info = `
+        <dl class="overview">
+            ${typesOf(work).length ? `<div><dt>Type</dt><dd class="type-tags">${typesOf(work).map(t => `<span class="type-tag">${esc(t)}</span>`).join("")}</dd></div>` : ""}
+            ${work.year ? `<div><dt>Year</dt><dd>${esc(work.year)}</dd></div>` : ""}
+            ${work.materials ? `<div><dt>Media</dt><dd>${esc(work.materials)}</dd></div>` : ""}
+            ${work.role ? `<div><dt>Role</dt><dd>${esc(work.role)}</dd></div>` : ""}
+            ${work.venue ? `<div><dt>Venue</dt><dd>${esc(work.venue)}</dd></div>` : ""}
+        </dl>`;
+
+    const mediaBlock = (list, alt, cols) => list.length
+        ? `<div class="story-media ${cols === 2 ? "cols-2" : cols === 3 ? "cols-3" : ""}">${list.map(m => mediaHTML(m, alt)).join("")}</div>`
+        : "";
+
+    const secHTML = sections.map((s, i) => `
+        <section class="story-sec" id="sec-${i + 1}">
+            <div class="story-row">
+                <h2 class="story-sec-head">
+                    <span class="sec-num">${pad(i + 1)}</span>
+                    <span class="sec-title">${esc(s.title)}</span>
+                    ${s.titleEn ? `<span class="sec-title-en">${esc(s.titleEn)}</span>` : ""}
+                </h2>
+                <div class="sec-text">
+                    ${(s.text || []).map(p => `<p>${esc(p)}</p>`).join("")}
+                    ${(s.points || []).length ? `<ul class="points">${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+                </div>
+            </div>
+            ${mediaBlock(s.images || [], `${name} ${s.title}`, s.cols)}
+        </section>`).join("");
+
+    const galleryHTML = gallery.length ? `
+        <section class="story-gallery">
+            <h2 class="story-label">Gallery</h2>
+            <div class="gallery-grid">${gallery.map(m => mediaHTML(m, name)).join("")}</div>
+        </section>` : "";
+
+    const credits = (work.credits || []).length ? `
+        <div class="story-row story-credits">
+            <h2 class="story-label">Credit</h2>
+            <dl class="credits">${work.credits.map(c => `<div><dt>${esc(c.label)}</dt><dd>${esc(c.value)}</dd></div>`).join("")}</dl>
+        </div>` : "";
+
+    const idx = worksData.findIndex(w => w.id === work.id);
+    const prev = worksData[idx - 1];
+    const next = worksData[idx + 1];
+
+    const el = document.getElementById("view-detail");
+    el.innerHTML = `
+        <article class="story">
+            ${hero}
+            <div class="story-body">
+                <header class="story-head">
+                    <h1 class="story-title">
+                        ${work.titleEn ? `<span class="en">${esc(work.titleEn)}</span>` : ""}
+                        ${work.title ? `<span class="jp">${esc(work.title)}</span>` : ""}
+                    </h1>
+                    <div class="story-row">
+                        ${info}
+                        ${work.lead ? `<p class="lead">${esc(work.lead)}</p>` : "<div></div>"}
+                    </div>
+                </header>
+                ${mediaBlock(top, name)}
+                ${secHTML}
+                ${galleryHTML}
+                ${credits}
+                <nav class="pager story-pager">
+                    ${prev ? `<a href="?id=${esc(prev.id)}" data-work="${esc(prev.id)}">← PREV</a>` : "<span></span>"}
+                    <a href="./" data-link="works" class="pager-index" aria-label="作品一覧へ">
+                        <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><g fill="currentColor"><rect width="4" height="4"/><rect x="5" width="4" height="4"/><rect x="10" width="4" height="4"/><rect y="5" width="4" height="4"/><rect x="5" y="5" width="4" height="4"/><rect x="10" y="5" width="4" height="4"/><rect y="10" width="4" height="4"/><rect x="5" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/></g></svg>
+                    </a>
+                    ${next ? `<a href="?id=${esc(next.id)}" data-work="${esc(next.id)}">NEXT →</a>` : "<span></span>"}
+                </nav>
+            </div>
+        </article>
+    `;
+    bindInternalLinks(el);
+}
+
+/* ---------- 作品ページ：左に文章・右に写真（columns） ---------- */
+function renderDetailColumns(work) {
+    const sections = work.sections || [];
+    const name = work.titleEn || work.title;
+
+    const credits = (work.credits || []).length ? `
+        <dl class="credits">
+            ${work.credits.map(c => `<div><dt>${esc(c.label)}</dt><dd>${esc(c.value)}</dd></div>`).join("")}
+        </dl>` : "";
+
+    // 左の列の文章：01 背景 / 02 コンセプト … をタイトルの下に続けて並べる
+    const secTexts = sections.map((s, i) => {
+        const hasImages = (s.images || []).length > 0;
+        return `
+        <section class="sec" id="sec-text-${i + 1}">
+            <h2 class="sec-head">
+                ${hasImages
+                    ? `<button type="button" class="jump" data-sec="${i + 1}" title="この写真へ移動">`
+                    : `<span class="jump is-static">`}
+                    <span class="sec-num">${pad(i + 1)}</span>
+                    <span class="sec-title">${esc(s.title)}</span>
+                    ${s.titleEn ? `<span class="sec-title-en">${esc(s.titleEn)}</span>` : ""}
+                ${hasImages ? `</button>` : `</span>`}
+            </h2>
+            <div class="sec-text">
+                ${(s.text || []).map(p => `<p>${esc(p)}</p>`).join("")}
+                ${(s.points || []).length ? `<ul class="points">${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+            </div>
+        </section>`;
+    }).join("");
+
+    // 右の列：全体写真 → セクションごとの写真（小さく「01 背景」の見出し付き）
+    const top = (work.topImages || []).map(m => mediaHTML(m, name)).join("");
+    const secImages = sections.map((s, i) => {
+        const imgs = s.images || [];
+        if (!imgs.length) return "";
+        const grid = s.cols === 2 ? "cols-2" : s.cols === 3 ? "cols-3" : "";
+        return `
+        <div class="img-group" id="sec-${i + 1}">
+            <p class="img-label"><span class="num">${pad(i + 1)}</span>${esc(s.title)}</p>
+            <div class="img-list ${grid}">${imgs.map(m => mediaHTML(m, `${name} ${s.title}`)).join("")}</div>
+        </div>`;
+    }).join("");
+
+    // 前後の作品
+    const idx = worksData.findIndex(w => w.id === work.id);
+    const prev = worksData[idx - 1];
+    const next = worksData[idx + 1];
+
+    const el = document.getElementById("view-detail");
+    el.innerHTML = `
+        <div class="detail">
+            <div class="detail-l">
+                <h1 class="detail-title">
+                    ${work.titleEn ? `<span class="en">${esc(work.titleEn)}</span>` : ""}
+                    ${work.title ? `<span class="jp">${esc(work.title)}</span>` : ""}
+                </h1>
+                <dl class="overview">
+                    ${typesOf(work).length ? `<div><dt>Type</dt><dd class="type-tags">${typesOf(work).map(t => `<span class="type-tag">${esc(t)}</span>`).join("")}</dd></div>` : ""}
+                    ${work.year ? `<div><dt>Year</dt><dd>${esc(work.year)}</dd></div>` : ""}
+                    ${work.materials ? `<div><dt>Media</dt><dd>${esc(work.materials)}</dd></div>` : ""}
+                    ${work.role ? `<div><dt>Role</dt><dd>${esc(work.role)}</dd></div>` : ""}
+                    ${work.venue ? `<div><dt>Venue</dt><dd>${esc(work.venue)}</dd></div>` : ""}
+                </dl>
+                ${work.lead ? `<p class="lead">${esc(work.lead)}</p>` : ""}
+                ${secTexts}
+                ${credits}
+                <nav class="pager">
+                    ${prev ? `<a href="?id=${esc(prev.id)}" data-work="${esc(prev.id)}">← PREV</a>` : "<span></span>"}
+                    <a href="./" data-link="works" class="pager-index" aria-label="作品一覧へ">
+                        <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><g fill="currentColor"><rect width="4" height="4"/><rect x="5" width="4" height="4"/><rect x="10" width="4" height="4"/><rect y="5" width="4" height="4"/><rect x="5" y="5" width="4" height="4"/><rect x="10" y="5" width="4" height="4"/><rect y="10" width="4" height="4"/><rect x="5" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/></g></svg>
+                    </a>
+                    ${next ? `<a href="?id=${esc(next.id)}" data-work="${esc(next.id)}">NEXT →</a>` : "<span></span>"}
+                </nav>
+            </div>
+            <div class="detail-r">
+                ${top}
+                ${secImages}
+                ${(work.gallery || []).length ? `<div class="img-group"><p class="img-label">Gallery</p><div class="img-list cols-2">${work.gallery.map(m => mediaHTML(m, name)).join("")}</div></div>` : ""}
+            </div>
+        </div>
+    `;
+
+    // 見出しを押すと、右の列のその写真まで移動
+    el.querySelectorAll("button.jump").forEach(b => b.addEventListener("click", () => {
+        const target = document.getElementById(`sec-${b.dataset.sec}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+    bindInternalLinks(el);
+}
+
+/* ---------- プロフィール / 連絡先 ---------- */
+
+function renderProfile() {
+    const p = siteData.profile;
+    document.getElementById("view-profile").innerHTML = `
+        <div class="page">
+            <div class="page-l">
+                <h1 class="page-title">${esc(siteData.name)}</h1>
+                <p class="page-sub">${esc(siteData.nameJa)}</p>
+                ${p.image ? mediaHTML(p.image, siteData.nameJa) : ""}
+            </div>
+            <div class="page-r">
+                <div class="bio">${(p.bio || []).map(t => `<p>${esc(t)}</p>`).join("")}</div>
+                ${(p.history || []).map(h => `
+                    <div class="history">
+                        <h2 class="history-head">${esc(h.heading)}</h2>
+                        <dl>${h.items.map(it => `<div><dt>${esc(it.year)}</dt><dd>${esc(it.text)}</dd></div>`).join("")}</dl>
+                    </div>`).join("")}
+            </div>
+        </div>
+    `;
+}
+
+function renderContact() {
+    const c = siteData.contact;
+    document.getElementById("view-contact").innerHTML = `
+        <div class="page">
+            <div class="page-l"><h1 class="page-title">Contact</h1></div>
+            <div class="page-r">
+                <p>${esc(c.text)}</p>
+                <p class="mail"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>
+            </div>
+        </div>
+    `;
+}
+
+/* ---------- 画面の切り替え ---------- */
+
+function showView(name) {
+    document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== `view-${name}`);
+    const current = name === "detail" ? "works" : name;
+    document.querySelectorAll(".nav-list a").forEach(a => {
+        a.classList.toggle("is-active", a.dataset.link === current);
+    });
+}
+
+function applyRoute(search) {
+    const params = new URLSearchParams(search);
+    const id = params.get("id");
+    const page = params.get("page");
+    const work = id && worksData.find(w => w.id === id);
+
+    if (work) {
+        renderDetail(work);
+        showView("detail");
+        document.title = `${work.titleEn || work.title} | WORKS | ${BASE_TITLE}`;
+    } else if (page === "profile" || page === "contact") {
+        showView(page);
+        document.title = `${page.toUpperCase()} | ${BASE_TITLE}`;
+    } else {
+        showView("works");
+        document.title = `WORKS | ${BASE_TITLE}`;
+    }
+    closeMenu();
+}
+
+function route(scrollTop = true) {
+    applyRoute(location.search);
+    if (scrollTop) window.scrollTo(0, 0);
+}
+
+function go(url) {
+    const target = new URL(url, location.href);
+    try {
+        history.pushState(null, "", target.href);
+    } catch (e) {
+        // 一部のプレビュー環境ではURLを書き換えられないので、表示だけ切り替える
+    }
+    applyRoute(target.search);
+    window.scrollTo(0, 0);
+}
+
+function bindInternalLinks(root) {
+    root.querySelectorAll("a[data-link], a[data-work]").forEach(a => {
+        if (a.dataset.bound) return;
+        a.dataset.bound = "1";
+        a.addEventListener("click", e => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return; // 新しいタブで開く操作はそのまま
+            e.preventDefault();
+            go(a.getAttribute("href"));
+        });
+    });
+}
