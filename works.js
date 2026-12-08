@@ -404,8 +404,11 @@ const worksData = [
         title: "AKASAKI - とろい ＜Actor＞",
         type: "Performance",
         year: "2025",
-        materials: "",
-        role: "ダンサー・ロトスコープアクター",
+        materials: "ダンス、ロトスコープ・アニメーション",
+        role: "Dancer・Rotoscope Actor",
+        exhibitions: [
+            "AKASAKI公式YouTube／2025年10月19日公開"
+        ],
         thumbnail: "images/akasaki-actor/01.jpg",
         hero: false,   // 上部の大きな写真は出さず、動画から始める
         lead: [
@@ -432,7 +435,12 @@ const worksData = [
                 ]
             }
         ],
-        credits: []
+        credits: [
+            { label: "Music & Words", value: "AKASAKI" },
+            { label: "Director・Animator", value: "Sorao Sakimura" },
+            { label: "Dancer・Rotoscope Actor", value: "Kirie Yamamoto" },
+            { label: "Photographer", value: "Tomohiro Hayashi" }
+        ]
     },
 
     {
