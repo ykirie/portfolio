@@ -251,7 +251,8 @@ const worksData = [
                     { src: "images/broken-cup/sakuhin2.jpg", caption: "" },
                     { src: "images/broken-cup/sakuhin3.jpg", caption: "" },
                     { src: "images/broken-cup/dougu.jpg", caption: "へんてこ道具" },
-                    { src: "images/broken-cup/tools-table.jpg", caption: "カップの変形に使う、3Dプリントした道具" }
+                    { src: "images/broken-cup/tools-table.jpg", caption: "カップの変形に使う、3Dプリントした道具" },
+                    { src: "images/broken-cup/record-sheet.jpg", caption: "" }
                 ]
             }
         ],
