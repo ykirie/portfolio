@@ -212,7 +212,7 @@ const worksData = [
         ],
         thumbnail: "images/broken-cup/header.jpg",
         // 写真の並び：1行に何枚並べるか。[2, 2] のように [ ] で囲むと、その行をひとまとまりにして上下を少し空ける
-        mediaRows: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
+        mediaRows: [1, 1, 1, 1, 1, 1, 1, 2],
         lead: "崩れたブロックの隙間をすみかにすると言われているオオサンショウウオ。変形は「こわれ」ではなく、新しい使い道の始まりかもしれません。ワークショップでは、身体やへんてこな道具を使った日常の動きで、粘土のカップを変形させます。生まれたゆがみやでこぼこを、別のモノのすみかとして見つめ直しませんか？",
         topImages: [],
         sections: [
@@ -246,11 +246,11 @@ const worksData = [
                     { src: "images/broken-cup/pamphlet-4.jpg", caption: "" },
                     { src: "images/broken-cup/cup.jpg", caption: "粘土のカップ" },
                     { src: "images/broken-cup/table.jpg", caption: "" },
+                    { src: "images/broken-cup/dougu.jpg", caption: "へんてこ道具" },
+                    { src: "images/broken-cup/tools-table.jpg", caption: "カップの変形に使う、3Dプリントした道具" },
                     { src: "images/broken-cup/sakuhin1.jpg", caption: "" },
                     { src: "images/broken-cup/sakuhin2.jpg", caption: "" },
                     { src: "images/broken-cup/sakuhin3.jpg", caption: "" },
-                    { src: "images/broken-cup/dougu.jpg", caption: "へんてこ道具" },
-                    { src: "images/broken-cup/tools-table.jpg", caption: "カップの変形に使う、3Dプリントした道具" },
                     { src: "images/broken-cup/record-sheet.jpg", caption: "" }
                 ]
             }
