@@ -336,8 +336,7 @@ const worksData = [
         year: "2026",
         materials: "鏡、UVレジン",
         role: "",
-        thumbnail: "images/mirror/01.jpg",
-        hero: false,   // 写真が1枚なので、上部には出さず右の列に置く
+        thumbnail: "images/mirror/thumb.jpg",   // Adobeと同じ切り取り
         lead: [
             "鏡に映った頬を、しずくが伝っているように見えます。それは涙にも、汗にも、ただの水滴にも見えます。鏡面にUVレジンでしずくの形をつくり、同じ鏡をのぞいても、見る人やそのときの気持ちによって違うものが見えてくる体験を探りました。",
             "実験で鏡に水をつけてみると、水が自分の肌を流れているようで涼しく感じる人もいれば、涙が流れているように悲しく感じる人もいました。",
@@ -472,7 +471,7 @@ const worksData = [
         ],
         topImages: [
             { video: "https://www.youtube.com/embed/Y7insDEBOO4?list=PLmxz7z2JTVzXsFllX0cdyZmLnxeDdrIgU" },
-            CDN + "f15eca3d-0be0-4dd0-a6c1-975b21a29976_rw_1920.jpeg?h=6fe6df95b530974cc2e1e896d09ed2a4"
+            "images/ozm-sis-02/02-dj.jpg"
         ],
         sections: [
             {
@@ -481,9 +480,9 @@ const worksData = [
                 hideTitle: true,   // 文章はリードにまとめたので、見出しは出さない
                 text: [],
                 images: [
-                    CDN + "4ab5d990-d98b-4546-917f-01f2f0da9d2e_rw_1920.jpeg?h=0a2883fd9b59eb1eb9e83ce271e14ace",
-                    CDN + "b8cb527d-9bf3-4fae-9e80-13747755fe92_rw_1920.jpeg?h=681152ddbc37550f280dcf9f6cfbc737",
-                    CDN + "5a62e41c-516b-42da-8cdf-44fcad624bde_rw_1200.jpeg?h=a87485ec17475456e07f99db07023739"
+                    "images/ozm-sis-02/03-dance.jpg",
+                    "images/ozm-sis-02/04-venue.jpg",
+                    "images/ozm-sis-02/05-dance.jpg"
                 ]
             }
         ],
