@@ -334,7 +334,7 @@ const worksData = [
         title: "心の奥が映し出される鏡",
         type: "Prototype",
         year: "2026",
-        materials: "",
+        materials: "鏡、UVレジン",
         role: "",
         thumbnail: CDN + "381dfd6e-571f-408d-9366-ffeafccf5d1b_rwc_0x59x1197x935x1197.png?h=8fedcc9cb0f641ba75022a808033ad52",
         lead: [
