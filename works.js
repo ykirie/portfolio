@@ -449,8 +449,11 @@ const worksData = [
         title: "",
         type: "Performance",
         year: "2025",
-        materials: "",
+        materials: "ダンス、VJ、DJ、身体動作に応じたリアルタイム映像生成",
         role: "Dancer",
+        exhibitions: [
+            "ozm_sis vol.2／Artist Cafe Fukuoka ／2025年7月26日"
+        ],
         thumbnail: CDN + "1045b201-3fb6-48c3-a852-46e32fe97736_rwc_472x0x2261x1768x2261.png?h=f54324f08023c5783e1e95f057fe80ae",
         lead: [
             "ダンサーとして、身体の動きからリアルタイムに映像を生成するパフォーマンスプロジェクトに参加した。映像を司るVJと、身体を司るダンサーが互いに反応し合いながら、その場で変化し続ける空間表現をつくる試み。",
