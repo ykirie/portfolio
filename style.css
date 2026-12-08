@@ -535,6 +535,18 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
     gap: 12px;
     line-height: 2;
 }
+.cv-note {
+    display: inline-block;
+    margin-left: 12px;
+    color: var(--sub);
+}
+.cv-note a {
+    color: var(--body);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: #c8c8c8;
+}
+.cv-note a:hover { color: var(--text); }
 .mail { margin-top: 20px; }
 .mail a { color: var(--text); border-bottom: 1px solid var(--text); }
 

@@ -350,6 +350,17 @@ function renderDetailColumns(work) {
 
 /* ---------- プロフィール / 連絡先 ---------- */
 
+// 経歴の行の後ろに付ける「『作品名』役割」。workId があれば作品ページへリンク
+function cvNote(it) {
+    if (!it.work && !it.role) return "";
+    const title = it.work
+        ? (it.workId
+            ? `『<a href="?id=${esc(it.workId)}" data-work="${esc(it.workId)}">${esc(it.work)}</a>』`
+            : `『${esc(it.work)}』`)
+        : "";
+    return `<span class="cv-note">${title}${it.role ? esc(it.role) : ""}</span>`;
+}
+
 function renderProfile() {
     const p = siteData.profile;
     document.getElementById("view-profile").innerHTML = `
@@ -364,7 +375,7 @@ function renderProfile() {
                 ${(p.history || []).map(h => `
                     <div class="history">
                         <h2 class="history-head">${esc(h.heading)}</h2>
-                        <dl>${h.items.map(it => `<div><dt>${esc(it.year)}</dt><dd>${esc(it.text)}</dd></div>`).join("")}</dl>
+                        <dl>${h.items.map(it => `<div><dt>${esc(it.year)}</dt><dd>${esc(it.text)}${cvNote(it)}</dd></div>`).join("")}</dl>
                     </div>`).join("")}
             </div>
         </div>
