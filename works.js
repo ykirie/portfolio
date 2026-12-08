@@ -336,16 +336,25 @@ const worksData = [
         year: "2026",
         materials: "鏡、UVレジン",
         role: "",
-        thumbnail: CDN + "381dfd6e-571f-408d-9366-ffeafccf5d1b_rwc_0x59x1197x935x1197.png?h=8fedcc9cb0f641ba75022a808033ad52",
+        thumbnail: "images/mirror/01.jpg",
+        hero: false,   // 写真が1枚なので、上部には出さず右の列に置く
         lead: [
             "鏡に映った頬を、しずくが伝っているように見えます。それは涙にも、汗にも、ただの水滴にも見えます。鏡面にUVレジンでしずくの形をつくり、同じ鏡をのぞいても、見る人やそのときの気持ちによって違うものが見えてくる体験を探りました。",
             "実験で鏡に水をつけてみると、水が自分の肌を流れているようで涼しく感じる人もいれば、涙が流れているように悲しく感じる人もいました。",
             "今日はただの水滴に見えたものが、別の日には涙に見える。そんなしずくの見え方に、そのときの自分の気持ちがふと映ることがあるのではないかと考えました。"
         ],
-        topImages: [
-            { src: CDN + "85f36d0b-f3f7-4a7b-bf77-93a42d0511cb_rw_1200.png?h=344de7765237d6512b6ecddb49042f39", caption: "実際に使用している例" }
+        topImages: [],
+        sections: [
+            {
+                title: "写真",
+                titleEn: "",
+                hideTitle: true,
+                text: [],
+                images: [
+                    { src: "images/mirror/01.jpg", caption: "実際に使用している例" }
+                ]
+            }
         ],
-        sections: [],
         credits: []
     },
 
