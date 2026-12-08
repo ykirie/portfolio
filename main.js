@@ -86,8 +86,8 @@ function captionHTML(work) {
     const types = typesOf(work);
     const ex = exhibitionsOf(work);
     const meta = [
-        work.materials ? `Media: ${esc(work.materials)}` : "",
-        work.role ? `Role: ${esc(work.role)}` : ""
+        work.materials ? esc(work.materials) : "",
+        work.role ? esc(work.role) : ""
     ].filter(Boolean);
     return `
         <div class="caption">
