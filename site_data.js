@@ -28,7 +28,7 @@ const siteData = {
 
     profile: {
         // ※ Adobe Portfolio から読み込んでいる画像です。公開前に images/ に移してください
-        image: "https://cdn.myportfolio.com/ee3eead9-6124-4c34-b31e-4d339fdc8d2f/24778099-fd2f-44c3-a1fc-2712f14c512b_rw_1200.png?h=e2dde2a3a4b905b1731a7f733ac10aee",
+        image: "images/profile/profile.jpg",
         bio: [
             "2003年生まれ。",
             "幼い頃から続けてきたダンスの経験を通して、身体の動きが音や光、空間と融合することで変化していく表現に強く惹かれる。そこから、映像や照明を用いた空間演出、没入型のアート作品など、鑑賞者の身体ごと巻き込む表現に関心を持つようになる。",
@@ -41,29 +41,29 @@ const siteData = {
             {
                 heading: "Education",
                 items: [
-                    { year: "2026.4–", text: "早稲田大学大学院 基幹理工学研究科 表現工学専攻 在学中" },
-                    { year: "2026.3", text: "九州大学 芸術工学部 メディアデザインコース 卒業" }
+                    { year: "2026–", text: "早稲田大学大学院 基幹理工学研究科 表現工学専攻 在学中" },
+                    { year: "2026", text: "九州大学 芸術工学部 芸術工学科 メディアデザインコース 卒業" }
                 ]
             },
             {
                 heading: "Exhibitions",
                 items: [
-                    { year: "2026.11", text: "発酵メディア研究ゼミ「てんてん、してん」出展作品『あわいの言葉』、BaBaBa（2026.11.28–29）" },
-                    { year: "2026.10", text: "Future Ideations Camp Vol.9『オルタナティブイス』共同制作、東京芸術劇場（2026.10.15–18）" },
-                    { year: "2025.11", text: "メディアなんでも展 出展作品『水の向こうの私』、九州大学大橋キャンパス（2025.11.20–22）" }
+                    { year: "2026", text: "発酵メディア研究ゼミ「てんてん、してん」出展作品『あわいの言葉』" },
+                    { year: "2026", text: "Future Ideations Camp Vol.9『オルタナティブイス』共同制作" },
+                    { year: "2025", text: "メディアなんでも展 出展作品『水の向こうの私』" }
                 ]
             },
             {
                 heading: "Workshops",
                 items: [
-                    { year: "2026.10", text: "鳥取県日南町『壊れたカップはなにかのすみか？』企画・制作（2026.10.31–11.1）" }
+                    { year: "2026", text: "鳥取県日南町『壊れたカップはなにかのすみか？』企画・制作" }
                 ]
             },
             {
                 heading: "Performances",
                 items: [
-                    { year: "2025", text: "AKASAKI『とろい』リリックビデオ、ダンサー・ロトスコープアクター" },
-                    { year: "2025.7", text: "ozm_sis vol.2、ダンサー出演（福岡、2025.7.26）" }
+                    { year: "2025", text: "AKASAKI『とろい』リリックビデオ ダンサー・ロトスコープアクター" },
+                    { year: "2025", text: "ozm_sis vol.2 ダンサー、Artist Cafe Fukuoka" }
                 ]
             }
         ]

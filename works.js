@@ -116,12 +116,7 @@ const worksData = [
                 ]
             }
         ],
-        // 最後にまとめて並べる写真（仮置き）
-        gallery: [
-            { src: CDN + "96cdd2ac-1a2f-44c4-9ca1-73f1159b1f00_rw_1920.jpg?h=dd8597efd3a1ac139cdde908c234a254", caption: "日記の断片を綴じた一冊「無題の日々」" },
-            { src: CDN + "37e11f7a-e3ab-448d-8d4b-e3c0b1ac4b07_rw_1920.JPG?h=84fda4391123b3fc54d184a0eea16f2f", caption: "" },
-            { src: CDN + "ced0c634-d29f-49e9-b194-269d3c9e2856_rw_1920.JPG?h=097526da3acdeb53ff6a3f2c0ad844a2", caption: "" }
-        ],
+        gallery: [],
         notes: [],
         credits: []
     },
