@@ -463,6 +463,7 @@ const worksData = [
             "ozm_sis vol.2／Artist Cafe Fukuoka ／2025年7月26日"
         ],
         thumbnail: "images/ozm-sis-02/01-thumb.png",
+        hero: "images/ozm-sis-02/02-dj.jpg",   // 作品ページ上部の写真（一覧の写真とは別）
         lead: [
             "ダンサーとして、身体の動きからリアルタイムに映像を生成するパフォーマンスプロジェクトに参加した。映像を司るVJと、身体を司るダンサーが互いに反応し合いながら、その場で変化し続ける空間表現をつくる試み。",
             "パフォーマンスは、初めに音だけが流れる状態から始まる。ダンサーは鑑賞者が座る空間の中を縫うように動き始め、鑑賞者の中に演者が混ざり込むことで、「見る人」と「見られる人」の境界が少しずつ曖昧になっていく。",
@@ -470,8 +471,7 @@ const worksData = [
             "鑑賞者も単に作品を見る存在ではなく、空間の中にいることで表現の一部となる。"
         ],
         topImages: [
-            { video: "https://www.youtube.com/embed/Y7insDEBOO4?list=PLmxz7z2JTVzXsFllX0cdyZmLnxeDdrIgU" },
-            "images/ozm-sis-02/02-dj.jpg"
+            { video: "https://www.youtube.com/embed/Y7insDEBOO4?list=PLmxz7z2JTVzXsFllX0cdyZmLnxeDdrIgU" }
         ],
         sections: [
             {
