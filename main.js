@@ -248,7 +248,12 @@ function renderDetailStory(work) {
 
     // 写真・動画：すべての章の写真を順番どおり下にまとめる
     // work.mediaRows で1行に並べる枚数を指定（例 [1, 2] → 1枚目を大きく、2・3枚目を横並び）。指定がない行は1枚ずつ
-    const allMedia = sections.flatMap((s, i) => (s.images || []).map(m => ({ m, alt: `${name} ${s.title}` })));
+    // sec：何章の写真か。first：その章の最初の写真（トグルを開いたときにここまでスクロールする）
+    const allMedia = sections.flatMap((s, i) => (s.images || []).map((m, j) => ({ m, alt: `${name} ${s.title}`, sec: i + 1, first: j === 0 })));
+    const mediaOf = x => {
+        const html = mediaHTML(x.m, x.alt);
+        return x.first ? html.replace(/^(\s*<\w+)/, `$1 data-sec="${x.sec}"`) : html;
+    };
     const rowsSpec = work.mediaRows || [];
     const mediaRows = [];
     for (let k = 0, r = 0; k < allMedia.length; r++) {
@@ -259,8 +264,8 @@ function renderDetailStory(work) {
     const mediaAll = allMedia.length ? `
         <div class="story-media story-media-all">
             ${mediaRows.map(row => row.length > 1
-                ? `<div class="media-row" style="--n:${row.length}">${row.map(x => mediaHTML(x.m, x.alt)).join("")}</div>`
-                : mediaHTML(row[0].m, row[0].alt)).join("")}
+                ? `<div class="media-row" style="--n:${row.length}">${row.map(mediaOf).join("")}</div>`
+                : mediaOf(row[0])).join("")}
         </div>` : "";
 
     const galleryHTML = gallery.length ? `
@@ -319,6 +324,26 @@ function renderDetailStory(work) {
     bindInternalLinks(el);
     bindFocus(el);
     fitStickyText(el);
+    bindSecScroll(el);
+}
+
+/* 章のトグルを開いたら、その章の写真・動画のところまでスクロールする（2列のときだけ） */
+function bindSecScroll(root) {
+    root.querySelectorAll("details.story-sec").forEach(d => {
+        d.addEventListener("toggle", () => {
+            if (!d.open) return;
+            const split = root.querySelector(".story-split");
+            if (!split || getComputedStyle(split).display !== "grid") return;   // スマホ（1列）では動かさない
+            const n = d.id.replace("sec-", "");
+            const target = root.querySelector(`.story-media-all [data-sec="${n}"]`);
+            if (!target) return;
+            const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 96;
+            requestAnimationFrame(() => {
+                const y = target.getBoundingClientRect().top + window.scrollY - head - 24;
+                window.scrollTo({ top: y, behavior: "smooth" });
+            });
+        });
+    });
 }
 
 /* 左の文章をスクロールしても画面に残す。

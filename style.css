@@ -433,6 +433,8 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 .story-head .lead { max-width: 880px; }
 /* リード文は書いた改行をそのまま使う（文の切れ目で改行する） */
 .lead p { white-space: pre-line; }
+/* 狭い列で折り返すとき、言葉の途中（「小さ／な」など）で切らず、文節の切れ目で折り返す */
+.lead p, .sec-text p { word-break: auto-phrase; }
 
 /* 写真：横長は横幅いっぱい、縦長は画面の高さに収めて左寄せ */
 .story-media {
