@@ -218,7 +218,9 @@ function renderDetailStory(work) {
     const gallery = work.gallery || [];
 
     // いちばん上の横幅いっぱいの写真（サムネイルを使う）
-    const hero = work.thumbnail
+    // hero: false と書くと、作品ページ上部の大きな写真を出さない（一覧の写真だけに使う）
+    const hero = work.hero === false ? ""
+        : work.thumbnail
         ? `<div class="story-hero"><img src="${esc(work.hero || work.thumbnail)}" alt="${esc(name)}"${(work.hero ? work.heroFocusY : work.focusY) != null ? ` data-focus-y="${esc(work.hero ? work.heroFocusY : work.focusY)}"` : ""}></div>`
         : `<div class="story-hero"><div class="ph" aria-hidden="true"><span>Image</span></div></div>`;
 
@@ -229,7 +231,8 @@ function renderDetailStory(work) {
         : "";
 
     // 文章：01〜03 をまとめて上に並べる
-    const secHTML = sections.map((s, i) => `
+    // hideTitle: true の章は、見出し（トグル）を出さず写真だけ使う
+    const secHTML = sections.map((s, i) => s.hideTitle ? "" : `
         <details class="story-sec" id="sec-${i + 1}">
             <summary class="story-sec-head">
                 <span class="sec-num">${pad(i + 1)}</span>

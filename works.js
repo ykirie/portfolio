@@ -299,18 +299,29 @@ const worksData = [
         year: "2026",
         materials: "",
         role: "",
-        thumbnail: CDN + "b2ff5c65-c302-432a-a390-9cdf846292d3_rw_1920.png?h=b4fee615b173c3929afe3cb0cf540b16",
-        lead: "本プロトタイプは、葉っぱの表面をさまざまな素材で削ってみると、、、という始まりから、【元サイトの文章がここで途切れています。続きを書いてください】",
+        thumbnail: "images/touch-leaves/01-crayon.jpg",
+        hero: false,   // 上部の大きな写真は出さず、写真はすべて右の列に並べる
+        lead: [
+            "葉の表面をこすると、葉にどんな変化が起きるのかを試した。",
+            "やすりで葉をこすると、やすりの目に葉の繊維が入り込み、クレヨンで塗ったように色が移った。こする範囲や向きを変えると、色が付く場所や形を変えることができる。",
+            "一方、こすった葉の方を見ると、その部分だけ水をはじかなくなっていた。葉の表面は本来水をはじくが、こすることでその性質が失われたようだ。ただ、やすりは削る力が強く、葉がすぐに薄くなってしまう。そこで、こする道具を歯ブラシに変えてみた。",
+            "歯ブラシで軽くこすった部分は、乾いているあいだは周りと見分けがつかない。ところが水で濡らすと、そこにだけ水が染み込み、色の違いとして形が浮かび上がった。例えば葉を三角形にこすって濡らすと、三角形だけが現れた。",
+            "この性質を使えば、普段は見えず、雨や水やりで濡れたときに初めて浮かび上がる形をつくれるかもしれない。"
+        ],
+        mediaRows: [1, 2, 2],
         topImages: [],
         sections: [
             {
                 title: "実験",
                 titleEn: "Experiments",
-                text: ["【書くこと】どんな素材で、何を試したか。"],
+                hideTitle: true,   // 文章はリードにまとめたので、見出しは出さない
+                text: [],
                 images: [
-                    { src: CDN + "b2ff5c65-c302-432a-a390-9cdf846292d3_rw_1920.png?h=b4fee615b173c3929afe3cb0cf540b16", caption: "葉っぱをやすりで削ってみると繊維が入り込み、クレヨンのように色が写る。" },
-                    { src: CDN + "296a30f7-49ee-4e1c-b81f-99e35c9fd8c8_rw_1200.jpg?h=60e2adfcbeb874dd220f2ed185db1110", caption: "葉っぱをブラシで削ってみる" },
-                    { src: CDN + "289d7a7b-f7b8-42cf-ac60-5e887d78238e_rw_1920.jpeg?h=d8e65098523a1352b9019dcfc48875fd", caption: "水で濡らすと三角部分だけ色がつく" }
+                    { src: "images/touch-leaves/01-crayon.jpg", caption: "クレヨンのように色素が移る" },
+                    { src: "images/touch-leaves/02-1-file.jpg", caption: "やすりで丸部分をこすった" },
+                    { src: "images/touch-leaves/02-2-file-wet.jpg", caption: "濡らした後" },
+                    { src: "images/touch-leaves/03-1-brush.jpg", caption: "歯ブラシで三角部分をこすった" },
+                    { src: "images/touch-leaves/03-2-brush-wet.jpg", caption: "濡らした後" }
                 ]
             }
         ],
