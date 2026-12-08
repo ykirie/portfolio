@@ -405,9 +405,12 @@ const worksData = [
         type: "Performance",
         year: "2025",
         materials: "",
-        role: "Actor",
+        role: "ダンサー・ロトスコープアクター",
         thumbnail: CDN + "c3f2a22b-3e9c-49db-8ea3-38d9c596f3f9_rw_1920.jpeg?h=adc8d27aefdbc85207de79d00deabace",
-        lead: "【書くこと】元サイトに説明文がなかったので空けてあります。どんな作品に、どんな役で出演したか。",
+        lead: [
+            "「とろい」は、記憶のなかの人と風景を描いた、AKASAKIのリリックビデオ。監督とアニメーションはSorao Sakimuraが担当した。",
+            "私はダンサー・ロトスコープアクター（ロトスコープは、実写の動きをなぞってアニメーションにする手法）として参加し、アニメーションのもとになる振り付けをつくり、撮影で実際に踊った。"
+        ],
         topImages: [
             { video: "https://www.youtube.com/embed/BLthD0waKH0" }
         ],
