@@ -491,13 +491,13 @@ const worksData = [
         materials: "Processing",
         role: "",
         thumbnail: "images/time-edge/thumb.png",
-        lead: "【書くこと】元サイトに説明文がなかったので空けてあります。2つの映像実験に共通するテーマ。",
+        lead: "映像のなかの人が自分だとわかるのは、顔が見えるからだろうか、それとも自分と同じタイミングで動くからだろうか。この問いから、時間と描き方を変えた二つの像を考えた。",
         topImages: [],
         sections: [
             {
                 title: "過去の自分と出会える輪郭",
                 titleEn: "Processing",
-                text: ["【書くこと】この実験で試したこと。"],
+                text: ["少し前の自分の姿を輪郭として画面に残し、いまの姿とのずれを見る。さっきまで身体があった位置を、あとから自分で見返すための映像実験。"],
                 images: [
                     { video: "https://www-ccv.adobe.io/v1/player/ccv/Q2MZWRzq9DY/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View" }
                 ]
@@ -505,7 +505,7 @@ const worksData = [
             {
                 title: "ドット化する自分",
                 titleEn: "Processing",
-                text: ["【書くこと】この実験で試したこと。"],
+                text: ["自分の姿を点の集まりに置き換える。顔や服の細部が消えた状態でも、点が一緒に動き出すと、どこに自分の身体を見つけられるだろうか。"],
                 images: [
                     { video: "https://www-ccv.adobe.io/v1/player/ccv/Nm3EwgYmt8Y/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View" }
                 ]
