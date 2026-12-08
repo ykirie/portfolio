@@ -387,6 +387,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 .note-mark { flex: none; }
 .story-notes { margin-top: 40px; }
 .story-notes .notes { margin-top: 0; }
+.sec-text .notes { margin-top: 16px; font-size: var(--fs-small); }
 
 /* =========================================================
    作品ページ（縦1列 = story）

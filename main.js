@@ -239,6 +239,7 @@ function renderDetailStory(work) {
                 <div class="sec-text">
                     ${(s.text || []).map(p => `<p>${esc(p)}</p>`).join("")}
                     ${(s.points || []).length ? `<ul class="points">${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+                    ${notesHTML(s)}
                 </div>
             </div>
             ${mediaBlock(s.images || [], `${name} ${s.title}`, s.cols)}
