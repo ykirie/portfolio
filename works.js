@@ -267,7 +267,7 @@ const worksData = [
         id: "dekoboko-shoes",
         titleEn: "",
         title: "でこぼこ靴で街を歩く",
-        type: "Workshop",
+        type: ["Workshop", "Prototype"],
         year: "2026",
         materials: "",
         role: "",
