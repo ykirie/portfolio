@@ -529,10 +529,12 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 .story-credits { margin-top: 72px; }
 
 /* 左に文章、右に写真（aki-inomata.com のように） */
+.story-body:has(.story-split) { max-width: none; }
 .story-split {
     display: grid;
-    grid-template-columns: minmax(300px, 34%) minmax(0, 1fr);
-    gap: 0 64px;
+    /* aki-inomata.com と同じ大きさ：1440pxの画面で写真が左から504px・幅891px */
+    grid-template-columns: minmax(300px, 30%) minmax(0, 1fr);
+    gap: 0 54px;
     align-items: start;
     padding-top: 40px;
 }
