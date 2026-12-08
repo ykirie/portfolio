@@ -567,6 +567,12 @@ summary.story-sec-head:hover .sec-title { opacity: .6; }
 .story-text {
     position: sticky;
     top: calc(var(--header-h) + 16px);
+    /* 画面の高さに収め、長いときはこの列の中だけスクロールする */
+    max-height: calc(100vh - var(--header-h) - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-right: 8px;
 }
 .story-images > .story-media:first-child { margin-top: 0; }
 .story-images .story-media { align-items: stretch; }
@@ -708,7 +714,7 @@ summary.story-sec-head:hover .sec-title { opacity: .6; }
     .story-sec { margin-top: 44px; }
     .story-media-all { margin-top: 72px; }
     .story-split { display: block; padding-top: 24px; }
-    .story-text { position: static; }
+    .story-text { position: static; max-height: none; overflow: visible; padding-right: 0; }
     .story-images { margin-top: 56px; }
     .story-sec .story-media { margin-top: 32px; }
     .story-media.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

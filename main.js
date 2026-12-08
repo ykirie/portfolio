@@ -360,21 +360,8 @@ function bindSecScroll(root) {
 /* 左の文章をスクロールしても画面に残す。
    画面より長いときは、文章の最後まで読み進めたところで下端が止まる */
 function fitStickyText(root) {
-    const t = root.querySelector(".story-text");
-    if (!t) return;
-    const check = () => {
-        if (!t.isConnected) return;
-        const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 96;
-        const topFit = head + 16;
-        const h = t.offsetHeight;
-        t.style.top = (h + topFit + 32 <= window.innerHeight ? topFit : window.innerHeight - h - 32) + "px";
-    };
-    requestAnimationFrame(check);
-    setTimeout(check, 500);
-    t.querySelectorAll("details").forEach(d => d.addEventListener("toggle", check));
-    if (window.__stickyCheck) window.removeEventListener("resize", window.__stickyCheck);
-    window.__stickyCheck = check;
-    window.addEventListener("resize", check);
+    // 左の文章は CSS で画面の上に固定し、長いときは列の中だけでスクロールする。
+    // トグルを開いても見出しの位置は動かず、下に本文が現れる
 }
 
 /* ---------- 作品ページ：左に文章・右に写真（columns） ---------- */
