@@ -504,7 +504,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 /* 2枚を横に並べる（{ row: [...] }） */
 .media-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
     gap: 17px;
     width: 100%;
     align-items: start;
@@ -676,6 +676,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
     .story-media { margin-top: 40px; gap: 20px; }
     .story-media .figure img { max-height: none; width: 100%; }
     .media-row { grid-template-columns: 1fr; }
+    .media-row[style*="--n:4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .story-sec { margin-top: 44px; }
     .story-media-all { margin-top: 72px; }
     .story-split { display: block; padding-top: 24px; }

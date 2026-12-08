@@ -258,7 +258,7 @@ function renderDetailStory(work) {
     const mediaAll = allMedia.length ? `
         <div class="story-media story-media-all">
             ${mediaRows.map(row => row.length > 1
-                ? `<div class="media-row">${row.map(x => mediaHTML(x.m, x.alt)).join("")}</div>`
+                ? `<div class="media-row" style="--n:${row.length}">${row.map(x => mediaHTML(x.m, x.alt)).join("")}</div>`
                 : mediaHTML(row[0].m, row[0].alt)).join("")}
         </div>` : "";
 

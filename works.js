@@ -78,7 +78,7 @@ const worksData = [
         // 作品ページいちばん上（横幅いっぱい）と一覧のサムネイル
         thumbnail: "images/awai-no-kotoba/header.jpg",
         focusY: 0.386,      // 写真の上から38.6%の位置をヘッダー・一覧の中心にする（以前のAdobeの切り抜きと同じ）
-        mediaRows: [1, 2],   // 写真の並び：1枚目を大きく、2・3枚目を横並び
+        mediaRows: [1, 4, 1],   // 写真の並び：1枚目を大きく、ウェブ画面4枚を横並び、展示風景を大きく
         // リード文：\n のところで改行される（文の切れ目で改行）
         lead: "私が過ごした一日に、いくつの題名がつくだろう。\n『あわいの言葉』は、過去の日記をAIが短い読み物に語り直し、それを読んで書いた一行のあとがきから、その日の題名が生まれていく作品です。\nもとは私が自分の日記を読み返すためのツールとしてつくり、展示では「読んで、あとがきを書く」役を来場者にひらきました。",
         // ヘッダーと同じ写真は載せない
@@ -110,7 +110,10 @@ const worksData = [
                     { mark: "*1", text: "『あわいの言葉』ウェブサイト（デモ版）", url: "https://class.ephemere.io/grads2026/yamamotodemo.html" }
                 ],
                 images: [
-                    { src: "images/awai-no-kotoba/02-app.jpg", caption: "" }
+                    { src: "images/awai-no-kotoba/02-web1.jpg", caption: "" },
+                    { src: "images/awai-no-kotoba/02-web2.jpg", caption: "" },
+                    { src: "images/awai-no-kotoba/02-web3.jpg", caption: "" },
+                    { src: "images/awai-no-kotoba/02-web4.jpg", caption: "" }
                 ]
             },
             {
