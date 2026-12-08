@@ -151,8 +151,7 @@ const worksData = [
                     "座るという行為において、人と人、そしてものの関係性はどのように語ることができるか、を考える。"
                 ],
                 images: [
-                    { src: "images/alternative-isu/01-1.jpg", caption: "" },
-                    { src: "images/alternative-isu/01-2.jpg", caption: "" }
+                    { src: "images/alternative-isu/01-1.jpg", caption: "" }
                 ]
             },
             {
