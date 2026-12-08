@@ -400,8 +400,8 @@ const worksData = [
 
     {
         id: "akasaki-actor",
-        titleEn: "AKASAKI - とろい",
-        title: "AKASAKI - とろい ＜Actor＞",
+        titleEn: "",
+        title: "AKASAKI - とろい",
         type: "Performance",
         year: "2025",
         materials: "ダンス、ロトスコープ・アニメーション",
