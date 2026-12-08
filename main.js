@@ -72,6 +72,12 @@ function linkOrText(item, cls = "") {
 }
 
 // タイトル下のキャプション：年・種類 → 展示・発表・受賞 → 素材・役割
+// リード文：文字列でも、段落ごとの配列でもOK
+function leadHTML(lead) {
+    const list = Array.isArray(lead) ? lead : [lead];
+    return `<div class="lead">${list.map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+}
+
 function captionHTML(work) {
     const types = typesOf(work);
     const ex = exhibitionsOf(work);
@@ -262,7 +268,7 @@ function renderDetailStory(work) {
                     </h1>
                     <div class="story-row">
                         ${info}
-                        ${work.lead ? `<p class="lead">${esc(work.lead)}</p>` : "<div></div>"}
+                        ${work.lead ? leadHTML(work.lead) : "<div></div>"}
                     </div>
                 </header>
                 ${mediaBlock(top, name)}
@@ -342,7 +348,7 @@ function renderDetailColumns(work) {
                     ${work.title ? `<span class="jp">${esc(work.title)}</span>` : ""}
                 </h1>
                 ${captionHTML(work)}
-                ${work.lead ? `<p class="lead">${esc(work.lead)}</p>` : ""}
+                ${work.lead ? leadHTML(work.lead) : ""}
                 ${secTexts}
                 ${notesHTML(work)}
                 ${credits}

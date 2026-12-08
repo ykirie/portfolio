@@ -125,34 +125,69 @@ const worksData = [
     {
         id: "alternative-isu",
         titleEn: "",
-        title: "オルタナティブイス by CCBT camp",
+        title: "オルタナティブイス",
         type: ["Artwork", "Exhibition"],
         year: "2026",
-        materials: "",
-        role: "共同制作",
-        thumbnail: CDN + "ac5d389c-8ff9-4c66-8149-637f8b3bc096_rw_1920.jpg?h=e569b2e28982514ab7ffce0f116e6620",
-        lead: "",
-        topImages: [
-            CDN + "ac5d389c-8ff9-4c66-8149-637f8b3bc096_rw_1920.jpg?h=e569b2e28982514ab7ffce0f116e6620",
-            CDN + "6832c53d-5028-45d5-acb5-0c468ed35c99_rw_1920.jpg?h=36319e1791f639d95ae8388f3bfa1cd1"
+        materials: "椅子、スピーカー、声、パフォーマンス",
+        role: "共同制作（5名）",
+        exhibitions: [
+            "“CCBT × 舞台芸術祭「秋の隕石」Future Ideations Camp Vol.9” 東京芸術劇場, 東京"
         ],
+        thumbnail: "images/alternative-isu/header.jpg",
+        // リード文（段落ごとに配列で）
+        lead: [
+            "公園や広場のようなパブリックスペースに座ると、都市のなかに小さなプライベートスペースが生まれる。しかしそのあわいは、あまりに脆い。隣に誰かが座れば伝わる体温、どこかから聞こえくる音。気配に触れられた身体は揺らぎ、私と他者のあわいが少しずつ押し広げられていく。",
+            "立ち去ることも追い払うこともできない椅子の上で、介入されると同時に介入してもいる、関係性のせめぎあいに身を置く。プライベートは共存するのか。体験者もまた、誰かにとっての他者かもしれない。",
+            "立ち上がったあとに残るのは、誰のものともつかない痕跡だけ。次にパブリックスペースで腰を下ろすとき、隣の席との関係は、どのようになっているだろうか。"
+        ],
+        topImages: [],
         sections: [
             {
-                title: "コンセプト",
-                titleEn: "Concept",
+                title: "背景",
+                titleEn: "Background",
                 text: [
-                    "公園や広場のようなパブリックスペースに座ると、都市のなかに小さなプライベートスペースが生まれる。しかしそのあわいは、あまりに脆い。隣に誰かが座れば伝わる体温、どこかから聞こえくる音。気配に触れられた身体は揺らぎ、私と他者のあわいが少しずつ押し広げられていく。",
-                    "立ち去ることも追い払うこともできない椅子の上で、介入されると同時に介入してもいる、関係性のせめぎあいに身を置く。プライベートは共存するのか。体験者もまた、誰かにとっての他者かもしれない。",
-                    "立ち上がったあとに残るのは、誰のものともつかない痕跡だけ。次にパブリックスペースで腰を下ろすとき、隣の席との関係は、どのようになっているだろうか。"
+                    "池袋の街を歩いていると、いろいろなところが椅子にされている様子を見かける。時には階段、時には花壇の端、時には三角コーンも。誰かが近くにいると座りづらいこともあるかもしれないけれど、誰かが座っているから、ここは座ってもいいのだと安心することもある。",
+                    "座るという行為において、人と人、そしてものの関係性はどのように語ることができるか、を考える。"
                 ],
                 images: [
-                    CDN + "fe9c6bb0-c09b-43f0-99af-afc9a1c77bde_rw_1920.jpg?h=55dc278b4aba7e1417dad55600959cb2",
-                    CDN + "6de0cfb4-4a45-4dea-a263-cb2bf2163388_rw_1920.jpg?h=4a627b5f06e5a6fc5c7271a76a2e58b8"
+                    { src: "images/alternative-isu/01-1.jpg", caption: "" },
+                    { src: "images/alternative-isu/01-2.jpg", caption: "" }
+                ]
+            },
+            {
+                title: "パフォーマンス",
+                titleEn: "Performance",
+                text: [
+                    "会話を流すスピーカーを人が持って移動する。座っている人がその場にとどまっていても、声の聞こえてくる位置と距離が変わる。人の身体と紐づいているはずの声が、バラバラに扱われた時、そこで生まれるのは声による距離感か、身体による距離感か。"
+                ],
+                // Googleドライブの動画（「リンクを知っている全員」が見られる共有設定にしておく）
+                images: [
+                    { video: "https://drive.google.com/file/d/1OxWxEMTdUAoMiO6s851KZHjon5z3kCKo/preview", caption: "パフォーマンス記録" }
+                ]
+            },
+            {
+                title: "展示",
+                titleEn: "Exhibition",
+                text: [
+                    "ベンチに座ると、真横のスピーカーが自分を挟んで会話が始まる。普段だとありえないような状況だが、実際に座ってみると、自分を無視されて挟んで行われる状態から、もしかしたら真横の人に私はみえていないのではないか？という疑問が現れる。もしかしたら自分はオバケなのかもしれない。いや、むしろ両隣の声がオバケなのか？",
+                    "公共空間でありえない状況を作り出すことで、普段は見えてこない公共空間がそこに立ち上がるのではないだろうか。"
+                ],
+                points: [
+                    "成果物｜オルタナティブ椅子：街中の座れるかもしれない場所のコラージュ椅子"
+                ],
+                images: [
+                    { src: "images/alternative-isu/03.jpg", caption: "" },
+                    { src: "images/alternative-isu/03-1.jpg", caption: "" },
+                    { src: "images/alternative-isu/03-2.jpg", caption: "" },
+                    { src: "images/alternative-isu/03-3.jpg", caption: "オルタナティブ椅子：街中の座れるかもしれない場所のコラージュ椅子" }
                 ]
             }
         ],
+        gallery: [],
+        notes: [],
         credits: [
-            { label: "Members", value: "貝ヶ石奈美 / Kaigaishi Nami、八木勇城 / Yagi Isaki、山本桐依 / Yamamoto Kirie、林文萱 / Lin Wenxuan、watakou" }
+            { label: "Members", value: "貝ヶ石奈美 / Kaigaishi Nami、八木勇城 / Yagi Isaki、山本桐依 / Yamamoto Kirie、林文萱 / Lin Wenxuan、watakou" },
+            { label: "Photo", value: "今井竜也" }
         ]
     },
 
