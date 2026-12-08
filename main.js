@@ -57,6 +57,44 @@ function mediaHTML(item, alt) {
     return `<figure class="figure">${media}${caption}</figure>`;
 }
 
+// 展示・発表・受賞の一覧（奥野さんのサイトのように、年の下に小さく並べる）
+// exhibitions: ["会場「展示名」出展", { text: "…", url: "https://…" }]
+function exhibitionsOf(work) {
+    const list = (work.exhibitions || []).slice();
+    if (!list.length && work.venue) list.push(work.venue);
+    return list.map(x => typeof x === "string" ? { text: x } : x).filter(x => x.text);
+}
+
+function linkOrText(item, cls = "") {
+    if (!item.url) return esc(item.text);
+    const internal = item.url.startsWith("?");
+    return `<a class="${cls}" href="${esc(item.url)}"${internal ? ` data-work="${esc(new URLSearchParams(item.url.slice(1)).get("id") || "")}"` : ` target="_blank" rel="noopener"`}>${esc(item.text)}</a>`;
+}
+
+// タイトル下のキャプション：年・種類 → 展示・発表・受賞 → 素材・役割
+function captionHTML(work) {
+    const types = typesOf(work);
+    const ex = exhibitionsOf(work);
+    const meta = [
+        work.materials ? `Media: ${esc(work.materials)}` : "",
+        work.role ? `Role: ${esc(work.role)}` : ""
+    ].filter(Boolean);
+    return `
+        <div class="caption">
+            <p class="cap-year">${esc(work.year || "")}${types.length ? `<span class="cap-type">${types.map(esc).join(" / ")}</span>` : ""}</p>
+            ${ex.length ? `<ul class="cap-list">${ex.map(x => `<li>${linkOrText(x)}</li>`).join("")}</ul>` : ""}
+            ${meta.length ? `<p class="cap-meta">${meta.join("<br>")}</p>` : ""}
+        </div>`;
+}
+
+// 注釈（*1 など）。url に "?id=作品のid" と書くと、自分の別の作品ページへリンクします
+function notesHTML(work) {
+    const notes = work.notes || [];
+    if (!notes.length) return "";
+    return `<ol class="notes">${notes.map((n, i) => `
+        <li><span class="note-mark">${esc(n.mark || `*${i + 1}`)}</span>${linkOrText(n)}</li>`).join("")}</ol>`;
+}
+
 /* ---------- ヘッダー ---------- */
 
 function pageHref(page) {
@@ -153,14 +191,7 @@ function renderDetailStory(work) {
         ? `<div class="story-hero"><img src="${esc(work.thumbnail)}" alt="${esc(name)}"></div>`
         : `<div class="story-hero"><div class="ph" aria-hidden="true"><span>Image</span></div></div>`;
 
-    const info = `
-        <dl class="overview">
-            ${typesOf(work).length ? `<div><dt>Type</dt><dd class="type-tags">${typesOf(work).map(t => `<span class="type-tag">${esc(t)}</span>`).join("")}</dd></div>` : ""}
-            ${work.year ? `<div><dt>Year</dt><dd>${esc(work.year)}</dd></div>` : ""}
-            ${work.materials ? `<div><dt>Media</dt><dd>${esc(work.materials)}</dd></div>` : ""}
-            ${work.role ? `<div><dt>Role</dt><dd>${esc(work.role)}</dd></div>` : ""}
-            ${work.venue ? `<div><dt>Venue</dt><dd>${esc(work.venue)}</dd></div>` : ""}
-        </dl>`;
+    const info = captionHTML(work);
 
     const mediaBlock = (list, alt, cols) => list.length
         ? `<div class="story-media ${cols === 2 ? "cols-2" : cols === 3 ? "cols-3" : ""}">${list.map(m => mediaHTML(m, alt)).join("")}</div>`
@@ -215,6 +246,7 @@ function renderDetailStory(work) {
                 </header>
                 ${mediaBlock(top, name)}
                 ${secHTML}
+                ${(work.notes || []).length ? `<div class="story-row story-notes"><div></div>${notesHTML(work)}</div>` : ""}
                 ${galleryHTML}
                 ${credits}
                 <nav class="pager story-pager">
@@ -287,15 +319,10 @@ function renderDetailColumns(work) {
                     ${work.titleEn ? `<span class="en">${esc(work.titleEn)}</span>` : ""}
                     ${work.title ? `<span class="jp">${esc(work.title)}</span>` : ""}
                 </h1>
-                <dl class="overview">
-                    ${typesOf(work).length ? `<div><dt>Type</dt><dd class="type-tags">${typesOf(work).map(t => `<span class="type-tag">${esc(t)}</span>`).join("")}</dd></div>` : ""}
-                    ${work.year ? `<div><dt>Year</dt><dd>${esc(work.year)}</dd></div>` : ""}
-                    ${work.materials ? `<div><dt>Media</dt><dd>${esc(work.materials)}</dd></div>` : ""}
-                    ${work.role ? `<div><dt>Role</dt><dd>${esc(work.role)}</dd></div>` : ""}
-                    ${work.venue ? `<div><dt>Venue</dt><dd>${esc(work.venue)}</dd></div>` : ""}
-                </dl>
+                ${captionHTML(work)}
                 ${work.lead ? `<p class="lead">${esc(work.lead)}</p>` : ""}
                 ${secTexts}
+                ${notesHTML(work)}
                 ${credits}
                 <nav class="pager">
                     ${prev ? `<a href="?id=${esc(prev.id)}" data-work="${esc(prev.id)}">← PREV</a>` : "<span></span>"}

@@ -344,6 +344,49 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 .img-list.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* =========================================================
+   キャプション（奥野さんのサイトの構成を参考に）
+   年・種類 → 展示・発表・受賞（小さいグレー）→ 素材・役割
+   ========================================================= */
+.caption { margin-bottom: 24px; }
+.cap-year {
+    color: var(--text);
+    font-size: var(--fs);
+    line-height: 1.6;
+}
+.cap-type {
+    margin-left: 12px;
+    color: var(--sub);
+    font-size: var(--fs-small);
+}
+.cap-list,
+.cap-meta {
+    margin-top: 6px;
+    color: #7f7f7f;
+    font-size: var(--fs-small);
+    line-height: 1.6;
+}
+.cap-list a,
+.notes a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: #c8c8c8;
+}
+.cap-list a:hover,
+.notes a:hover { color: var(--text); }
+
+/* 注釈（*1 など） */
+.notes {
+    margin-top: 28px;
+    color: #7f7f7f;
+    font-size: var(--fs);
+    line-height: 1.8;
+}
+.notes li { display: flex; gap: 10px; }
+.note-mark { flex: none; }
+.story-notes { margin-top: 40px; }
+.story-notes .notes { margin-top: 0; }
+
+/* =========================================================
    作品ページ（縦1列 = story）
    メイン写真 → タイトル・概要 → 全体写真・動画 → 01 背景 → その写真 → 02 … → ギャラリー → クレジット
    （電通ラボの作品ページの構成を参考に、文章は右寄せの読みやすい幅、写真は横幅いっぱい）
@@ -383,7 +426,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 .story-title .en,
 .story-title .jp { display: block; }
 .story-title .en + .jp { margin-top: 4px; font-size: 14px; }
-.story-head .overview { margin: 0; }
+.story-head .caption { margin: 0; }
 
 .story-media {
     display: flex;

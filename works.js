@@ -34,7 +34,10 @@
         year: "",
         materials: "",
         role: "",
-        venue: "",          // 展示・ワークショップ・公演の名前、会場、日付
+        exhibitions: [      // 展示・発表・受賞（1行に1つ。年の下に小さく並びます）
+            // "会場名「展示名」出展",
+            // { text: "〇〇アワード 入選", url: "https://…" }   ← リンクを付けたいとき
+        ],
         thumbnail: "",
         lead: "",
         topImages: [""],
@@ -45,6 +48,9 @@
             { title: "仕組み", titleEn: "System", text: [""], points: [], images: [] },
             { title: "制作プロセス", titleEn: "Process", text: [""], images: [] },
             { title: "展示", titleEn: "Exhibition", text: [""], images: [] }
+        ],
+        notes: [            // 注釈（*1 など）。なければ []
+            // { text: "関連する作品・論文など", url: "?id=work00" }   ← 自分の別の作品へリンク
         ],
         credits: []
     },
@@ -58,6 +64,7 @@ const CDN = "https://cdn.myportfolio.com/ee3eead9-6124-4c34-b31e-4d339fdc8d2f/";
 const worksData = [
     {
         id: "awai-no-kotoba",
+        exhibitions: ["「てんてん、してん」出展"],
         titleEn: "",
         title: "あわいの言葉",
         type: ["Artwork", "Exhibition"],
