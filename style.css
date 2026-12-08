@@ -388,103 +388,117 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 
 /* =========================================================
    作品ページ（縦1列 = story）
-   メイン写真 → タイトル・概要 → 全体写真・動画 → 01 背景 → その写真 → 02 … → ギャラリー → クレジット
-   （電通ラボの作品ページの構成を参考に、文章は右寄せの読みやすい幅、写真は横幅いっぱい）
+   奥野さんのサイトのように、文章は左寄せで控えめに、写真を大きく。
+   メイン写真 → タイトル・キャプション → リード文
+   → 01 背景（文章 → 写真）→ 02 … → ギャラリー → クレジット
    ========================================================= */
 .story { margin: 0 calc(var(--side) * -1); }
 
 .story-hero img,
 .story-hero .ph {
     width: 100%;
-    height: min(700px, 48vw);
+    height: min(720px, 56vw);
     object-fit: cover;
     aspect-ratio: auto;
 }
 
 .story-body {
-    max-width: calc(1100px + var(--side) * 2);
-    margin: 0 auto;
+    max-width: calc(1200px + var(--side) * 2);
     padding: 0 var(--side) 45px;
 }
 
-/* 左に見出し・基本情報、右に文章（右の文章幅 640px） */
+/* 文章のかたまり（左寄せ・幅は640pxまで） */
 .story-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
-    gap: 40px;
-    align-items: start;
+    display: block;
+    max-width: 640px;
 }
+.story-row > div:empty { display: none; }
 
-.story-head { padding-top: 72px; }
+.story-head { padding-top: 40px; }
 .story-title {
-    margin-bottom: 40px;
-    color: var(--strong);
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.5;
+    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
 }
 .story-title .en,
 .story-title .jp { display: block; }
-.story-title .en + .jp { margin-top: 4px; font-size: 14px; }
-.story-head .caption { margin: 0; }
+.story-title .en + .jp { margin-top: 2px; font-size: 13px; color: var(--strong); }
+.story-head .caption { margin: 0 0 28px; }
+.story-head .lead { max-width: 640px; }
 
+/* 写真：横長は横幅いっぱい、縦長は画面の高さに収めて左寄せ */
 .story-media {
     display: flex;
     flex-direction: column;
-    gap: 32px;
-    margin-top: 72px;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 56px;
 }
+.story-media .figure { width: 100%; }
+.story-media .figure img {
+    width: auto;
+    max-width: 100%;
+    max-height: 88vh;
+}
+.story-media .figure .video { width: 100%; }
 .story-media.cols-2,
-.story-media.cols-3 { display: grid; gap: 32px 17px; }
+.story-media.cols-3 { display: grid; gap: 24px 17px; }
 .story-media.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .story-media.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.story-media.cols-2 .figure img,
+.story-media.cols-3 .figure img { width: 100%; max-height: none; }
 
 .story-sec {
-    margin-top: 120px;
+    margin-top: 96px;
     scroll-margin-top: calc(var(--header-h) + 24px);
 }
 .story-sec-head {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 6px 14px;
+    gap: 4px 12px;
+    margin-bottom: 14px;
 }
-.story-sec-head .sec-num { font-size: 28px; }
-.story-sec-head .sec-title { font-size: 14px; }
-.story-sec .story-media { margin-top: 56px; }
+.story-sec-head .sec-num {
+    font-size: var(--fs);
+    font-weight: 400;
+    color: var(--sub);
+}
+.story-sec-head .sec-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+.story-sec-head .sec-title-en { font-size: var(--fs-small); }
+.story-sec .story-media { margin-top: 32px; }
 
 .story-label {
-    color: var(--strong);
+    color: var(--text);
     font-size: var(--fs);
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
 }
 
 /* 最後にまとめて並べる写真 */
-.story-gallery {
-    margin-top: 140px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-}
+.story-gallery { margin-top: 120px; }
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px 17px;
-    margin-top: 24px;
+    margin-top: 16px;
 }
 .gallery-grid img,
 .gallery-grid .ph {
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
 }
-.gallery-grid .video { aspect-ratio: 3 / 2; }
+.gallery-grid .video { aspect-ratio: 4 / 3; }
 
-.story-credits {
-    margin-top: 120px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-}
-.story-credits .credits { margin: 0; padding: 0; border: 0; }
+.story-credits { margin-top: 96px; }
+.story-credits .credits { margin: 12px 0 0; padding: 0; border: 0; }
+.story-notes { margin-top: 32px; }
 .story-pager { margin-top: 64px; }
 
 /* =========================================================
@@ -596,11 +610,10 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
     .detail-r { padding: 0 var(--side) 32px; }
     .img-list.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-    .story-row { grid-template-columns: 1fr; gap: 20px; }
-    .story-head { padding-top: 32px; }
-    .story-title { margin-bottom: 24px; }
+    .story-head { padding-top: 24px; }
     .story-media { margin-top: 40px; gap: 20px; }
-    .story-sec { margin-top: 72px; }
+    .story-media .figure img { max-height: none; width: 100%; }
+    .story-sec { margin-top: 64px; }
     .story-sec .story-media { margin-top: 32px; }
     .story-media.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .story-gallery, .story-credits { margin-top: 72px; }
