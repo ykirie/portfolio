@@ -406,7 +406,8 @@ const worksData = [
         year: "2025",
         materials: "",
         role: "ダンサー・ロトスコープアクター",
-        thumbnail: CDN + "c3f2a22b-3e9c-49db-8ea3-38d9c596f3f9_rw_1920.jpeg?h=adc8d27aefdbc85207de79d00deabace",
+        thumbnail: "images/akasaki-actor/01.jpg",
+        hero: false,   // 上部の大きな写真は出さず、動画から始める
         lead: [
             "「とろい」は、記憶のなかの人と風景を描いた、AKASAKIのリリックビデオ。監督とアニメーションはSorao Sakimuraが担当した。",
             "私はダンサー・ロトスコープアクター（ロトスコープは、実写の動きをなぞってアニメーションにする手法）として参加し、アニメーションのもとになる振り付けをつくり、撮影で実際に踊った。"
@@ -414,15 +415,23 @@ const worksData = [
         topImages: [
             { video: "https://www.youtube.com/embed/BLthD0waKH0" }
         ],
-        gallery: [
-            CDN + "c3f2a22b-3e9c-49db-8ea3-38d9c596f3f9_rw_1920.jpeg?h=adc8d27aefdbc85207de79d00deabace",
-            CDN + "178cbe9a-5f1d-4a27-8f4f-d5ae0fcab819_rw_1920.jpeg?h=f63baf5a8ab6c1f3dd2df6e916ce715b",
-            CDN + "c0948276-2506-40de-8c92-1ae847ce4458_rw_1920.jpeg?h=61228137874972d5031b7aec7dc2181f",
-            CDN + "d3e3e9fe-c132-4cd3-b760-58f4956005ed_rw_1920.jpeg?h=2f37f482b691e245597b3e193a0f5ee7",
-            CDN + "9ff04b54-b92e-4809-82b1-3eb809a7b05d_rw_1920.jpeg?h=70e15915b351f7988a7d62d151773244",
-            CDN + "baf7a087-6794-4c01-8b5b-1928075ee22d_rw_1920.jpeg?h=051b87c439eddbb4507ba9aedf34e356"
+        gallery: [],
+        sections: [
+            {
+                title: "映像",
+                titleEn: "Stills",
+                hideTitle: true,
+                text: [],
+                images: [
+                    { src: "images/akasaki-actor/01.jpg", caption: "" },
+                    { src: "images/akasaki-actor/02.jpg", caption: "" },
+                    { src: "images/akasaki-actor/03.jpg", caption: "" },
+                    { src: "images/akasaki-actor/04.jpg", caption: "" },
+                    { src: "images/akasaki-actor/05.jpg", caption: "" },
+                    { src: "images/akasaki-actor/06.jpg", caption: "" }
+                ]
+            }
         ],
-        sections: [],
         credits: []
     },
 
