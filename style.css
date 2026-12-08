@@ -9,9 +9,9 @@
     --bg: #f7f7f7;            /* ページの地の色（薄いグレー） */
     --header-bg: #ffffff;     /* ヘッダーの色 */
     --text: #000000;          /* 名前・選択中のメニュー */
-    --body: #666666;          /* 本文の色（水田さんと同じ） */
-    --strong: #374151;        /* 作品名など */
-    --sub: #9ca3af;           /* キャプション・ラベル */
+    --body: #000000;          /* 本文の色（奥野さんと同じ黒） */
+    --strong: #000000;        /* 作品名など */
+    --sub: #7f7f7f;           /* キャプション・ラベル（奥野さんと同じグレー） */
     --nav-off: #9ca3af;       /* 選ばれていないメニュー */
     --line: #dddddd;          /* 区切り線 */
     --ph: #e4e4e4;            /* 仮画像の色 */
@@ -21,7 +21,8 @@
 
     --fs: 12px;               /* 基本の文字サイズ */
     --fs-small: 10px;         /* 作品一覧の作品名・キャプション（水田さんは8px） */
-    --lh: 1.9;                /* 本文の行間 */
+    --lh: 1.8;                /* 本文の行間（奥野さんと同じ 12px に対して 21.6px） */
+    --para: 1.8em;            /* 段落と段落のあいだ（1行ぶん空ける） */
 
     --header-h: 96px;         /* ヘッダーの高さ */
     --side: 45px;             /* 画面の左右の余白 */
@@ -281,7 +282,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 }
 
 .sec-text { line-height: var(--lh); }
-.sec-text p + p { margin-top: 1em; }
+.sec-text p + p { margin-top: var(--para); }
 
 .points { margin-top: 10px; }
 .points li {
@@ -522,7 +523,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
     padding: 32px var(--side) 45px 0;
     line-height: var(--lh);
 }
-.bio p + p { margin-top: 1em; }
+.bio p + p { margin-top: var(--para); }
 .history { margin-top: 48px; }
 .history-head {
     margin-bottom: 6px;
