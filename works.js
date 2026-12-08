@@ -271,8 +271,10 @@ const worksData = [
         year: "2026",
         materials: "",
         role: "",
-        thumbnail: "images/dekoboko-shoes/header.jpg",
+        thumbnail: "images/dekoboko-shoes/header.jpg",   // 作品一覧の写真
         focusY: 0.84,
+        hero: "images/dekoboko-shoes/hero.jpg",          // 作品ページ上部の写真（一覧と別にしたいときだけ）
+        heroFocusY: 0.68,
         lead: [
             "「靴底の形が変わったら、歩きたくなる場所も変わるだろうか」",
             "岩の隙間をすみかにするオオサンショウウオを手がかりに、でこぼこの靴底で街を歩きながら、自分の足にとっての「すみか」を探してみるワークショップのアイデアです。",

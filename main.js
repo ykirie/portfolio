@@ -219,7 +219,7 @@ function renderDetailStory(work) {
 
     // いちばん上の横幅いっぱいの写真（サムネイルを使う）
     const hero = work.thumbnail
-        ? `<div class="story-hero"><img src="${esc(work.thumbnail)}" alt="${esc(name)}"${work.focusY != null ? ` data-focus-y="${esc(work.focusY)}"` : ""}></div>`
+        ? `<div class="story-hero"><img src="${esc(work.hero || work.thumbnail)}" alt="${esc(name)}"${(work.hero ? work.heroFocusY : work.focusY) != null ? ` data-focus-y="${esc(work.hero ? work.heroFocusY : work.focusY)}"` : ""}></div>`
         : `<div class="story-hero"><div class="ph" aria-hidden="true"><span>Image</span></div></div>`;
 
     const info = captionHTML(work);
