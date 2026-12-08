@@ -212,7 +212,7 @@ const worksData = [
         ],
         thumbnail: "images/broken-cup/header.jpg",
         // 写真の並び：1行に何枚並べるか。[2, 2] のように [ ] で囲むと、その行をひとまとまりにして上下を少し空ける
-        mediaRows: [1, 1, 2, 1, 1, 3, 1, 2, 2],
+        mediaRows: [1, 1, 1, 1, 1, 1, 1, 2],
         lead: "崩れたブロックの隙間をすみかにすると言われているオオサンショウウオ。変形は「こわれ」ではなく、新しい使い道の始まりかもしれません。ワークショップでは、身体やへんてこな道具を使った日常の動きで、粘土のカップを変形させます。生まれたゆがみやでこぼこを、別のモノのすみかとして見つめ直しませんか？",
         topImages: [],
         sections: [
@@ -223,9 +223,7 @@ const worksData = [
                     "日南町の川では、水の流れが護岸ブロックを削り、そこにできた隙間がオオサンショウウオのすみかになることがあります。人にとっては修理したい「こわれ」が、そこに身を寄せる生きものにとっては、ちょうどよい形になっている。その関係に興味を持ちました。",
                     "彼らの生活を人間スケールで取り出してみたい。すると身近なカップでも、同じことを体験できるかもしれないと考えました。カップとして見ると気になる割れやへこみも、そこに小物をひとつ置いてみると、その小物がぴたりと収まる場所に見えてきます。普段なら捨ててしまう形でも、視点を変えてみると他の使われ方があるかもしれない、それを自分の手で探してみる体験を企画しました。"
                 ],
-                images: [
-                    { src: "images/broken-cup/pamphlet-2.jpg", caption: "パンフレットより「川のすみかのひみつ」" }
-                ]
+                images: []
             },
             {
                 title: "プログラム",
@@ -234,26 +232,26 @@ const worksData = [
                     "参加者は動詞カードを選び、そこに書かれた動きを、身体やへんてこな道具を使って試します。レベル1から3へと進むうちに、粘土のカップには思いがけないへこみや隙間ができます。",
                     "今度は、小物を手に取って、そのでこぼこにあててみます。どの小物が、どんな向きなら収まるだろう。ぴたりとくる居場所が見つかったら、その「すみか」に名前をつけます。最後に、小物がそこに収まった様子を撮影し、記録を残していきます。"
                 ],
-                images: [
-                    { src: "images/broken-cup/pamphlet-3.jpg", caption: "パンフレットより「WSのながれ」" },
-                    { src: "images/broken-cup/cup.jpg", caption: "粘土のカップ" },
-                    { src: "images/broken-cup/dougu.jpg", caption: "へんてこ道具" }
-                ]
+                images: []
             },
             {
                 title: "当日の様子",
                 titleEn: "Workshop",
                 text: [],
                 images: [
+                    { src: "images/broken-cup/boards.jpg", caption: "" },
                     { src: "images/broken-cup/top.jpg", caption: "" },
+                    { src: "images/broken-cup/cup.jpg", caption: "粘土のカップ" },
                     { src: "images/broken-cup/table.jpg", caption: "" },
                     { src: "images/broken-cup/sakuhin1.jpg", caption: "" },
                     { src: "images/broken-cup/sakuhin2.jpg", caption: "" },
                     { src: "images/broken-cup/sakuhin3.jpg", caption: "" },
-                    { src: "images/broken-cup/boards.jpg", caption: "" },
+                    { src: "images/broken-cup/dougu.jpg", caption: "へんてこ道具" },
                     { src: "images/broken-cup/tools-table.jpg", caption: "カップの変形に使う、3Dプリントした道具" },
                     { src: "images/broken-cup/pamphlet-0.jpg", caption: "日南町のオオサンショウウオと、そのすみかを紹介するパンフレット" },
                     { src: "images/broken-cup/pamphlet-1.jpg", caption: "" },
+                    { src: "images/broken-cup/pamphlet-3.jpg", caption: "パンフレットより「WSのながれ」" },
+                    { src: "images/broken-cup/pamphlet-2.jpg", caption: "パンフレットより「川のすみかのひみつ」" },
                     { src: "images/broken-cup/pamphlet-4.jpg", caption: "" }
                 ]
             }
