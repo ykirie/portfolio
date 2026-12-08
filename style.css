@@ -451,20 +451,9 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 .story-media.cols-2 .figure img,
 .story-media.cols-3 .figure img { width: 100%; max-height: none; }
 
-/* セクション：左に文章（今の幅640px）、右にそのセクションの写真。上から順番に並ぶ */
 .story-sec {
-    display: grid;
-    grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
-    column-gap: 56px;
-    align-items: start;
     margin-top: 96px;
     scroll-margin-top: calc(var(--header-h) + 24px);
-}
-.story-sec .story-row { grid-column: 1; }
-.story-sec .story-media {
-    grid-column: 2;
-    grid-row: 1;
-    margin-top: 0;
 }
 .story-sec-head {
     display: flex;
@@ -484,6 +473,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
     color: var(--text);
 }
 .story-sec-head .sec-title-en { font-size: var(--fs-small); }
+.story-sec .story-media { margin-top: 32px; }
 
 .story-label {
     color: var(--text);
@@ -636,9 +626,9 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
     .story-head { padding-top: 24px; }
     .story-media { margin-top: 40px; gap: 20px; }
     .story-media .figure img { max-height: none; width: 100%; }
-    .story-sec { display: block; margin-top: 64px; }
-    .story-sec .story-media { margin-top: 28px; }
-        .story-media.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-sec { margin-top: 64px; }
+    .story-sec .story-media { margin-top: 32px; }
+    .story-media.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .story-gallery, .story-credits { margin-top: 72px; }
     .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
