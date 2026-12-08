@@ -376,8 +376,7 @@ const worksData = [
         ],
         topImages: [
             { video: "https://www-ccv.adobe.io/v1/player/ccv/Jznyd6zkNIp/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "展示の様子" },
-            { video: "https://www-ccv.adobe.io/v1/player/ccv/CE9BNQWEemk/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View" },
-            { video: "https://drive.google.com/file/d/1G6wPSxH9icAjbp2jGAYj3TWLHYwZt2Py/preview" }
+            { video: "https://www-ccv.adobe.io/v1/player/ccv/CE9BNQWEemk/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View" }
         ],
         sections: [
             {
