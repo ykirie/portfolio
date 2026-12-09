@@ -72,6 +72,6 @@ const siteData = {
 
     contact: {
         text: "制作依頼・展示・取材などのご相談は、以下のメールアドレスまでお気軽にご連絡ください。",
-        email: "Yamamoto.kirie.723@gmail.com"
+        email: "yamamoto.kirie.723@gmail.com"
     }
 };
