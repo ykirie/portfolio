@@ -307,6 +307,7 @@ button.jump:hover .sec-title { text-decoration: underline; text-underline-offset
 }
 .credits div { display: flex; gap: 14px; }
 .credits dt { color: var(--sub); min-width: 4.5em; flex: none; }
+.credits dd { white-space: pre-line; }   /* \n で改行できるように */
 
 .pager {
     display: flex;
