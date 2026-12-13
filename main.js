@@ -485,6 +485,34 @@ function renderProfile() {
             </div>
         </div>
     `;
+    fitProfileImage();
+}
+
+/* プロフィール写真の下端を、自己紹介文（bio）の最後の行の下端にそろえる（2列のときだけ） */
+function fitProfileImage() {
+    const root = document.getElementById("view-profile");
+    const fig = root.querySelector(".page-l .figure");
+    const img = fig && fig.querySelector("img");
+    const last = root.querySelector(".bio p:last-child");
+    if (!img || !last) return;
+    const fit = () => {
+        if (!root.offsetParent) return;
+        if (getComputedStyle(root.querySelector(".page")).gridTemplateColumns.split(" ").length < 2) {
+            fig.style.maxWidth = ""; img.style.height = ""; img.style.width = ""; return;   // スマホでは元のまま
+        }
+        img.style.height = "auto";
+        const h = last.getBoundingClientRect().bottom - img.getBoundingClientRect().top;
+        const ratio = img.naturalWidth / img.naturalHeight || 0.75;
+        const colW = fig.parentElement.clientWidth - 48 - parseFloat(getComputedStyle(fig.parentElement).paddingLeft);
+        const w = Math.min(h * ratio, colW);
+        fig.style.maxWidth = "none";
+        img.style.width = w + "px";
+        img.style.height = (w / ratio) + "px";
+    };
+    if (img.complete) fit(); else img.addEventListener("load", fit, { once: true });
+    if (window.__profileFit) window.removeEventListener("resize", window.__profileFit);
+    window.__profileFit = fit;
+    window.addEventListener("resize", fit);
 }
 
 function renderContact() {
@@ -503,6 +531,7 @@ function renderContact() {
 /* ---------- 画面の切り替え ---------- */
 
 function showView(name) {
+    if (name === "profile") requestAnimationFrame(() => window.__profileFit && window.__profileFit());
     requestAnimationFrame(() => document.querySelectorAll(`#view-${name} img[data-focus-y]`).forEach(applyFocus));
     document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== `view-${name}`);
     const current = name === "detail" ? "works" : name;
