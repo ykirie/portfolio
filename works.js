@@ -393,7 +393,7 @@ const worksData = [
         thumbnail: "images/akasaki-actor/01.jpg",
         lead: [
             "「とろい」は、記憶のなかの人と風景を描いた、AKASAKIのリリックビデオ。監督とアニメーションはSorao Sakimuraが担当した。",
-            "私はダンサー・ロトスコープアクター（ロトスコープは、実写の動きをなぞってアニメーションにする手法）として参加し、アニメーションのもとになる振り付けをつくり、撮影で実際に踊った。"
+            "私はダンサー・ロトスコープアクターとして参加し、アニメーションのもとになる振り付けを制作し、自ら踊った。"
         ],
         topImages: [
             { video: "https://www.youtube.com/embed/BLthD0waKH0" }
