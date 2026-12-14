@@ -103,7 +103,7 @@ const worksData = [
                 title: "展示",
                 titleEn: "Exhibition",
                 text: [
-                    "会場には、私の3か月分の日記の断片を綴じた一冊「無題の日々」を置いた。ページを開くと、その日の日記から拾った言葉だけが、余白のあちこちに散らばっている。\n来場者はiPadでその日記を読み、あとがきを書く。そこで生まれた題名は感熱プリンタで栞に刷られ、日記帳のその日のページに貼っていく。そうして同じ日を何人かが読んでいくことで、一つのページにいくつもの題名が重なり、冊子をとじると、挟まれた栞の堆積が透けて浮かび上がる。",
+                    "会場には、私の3か月分の日記の断片を綴じた一冊「無題の日々」を置いた。ページを開くと、その日の日記から拾った言葉だけが、余白のあちこちに散らばっている。\n来場者はiPadでその日記を読み、あとがきを書く。そこで生まれた題名は感熱プリンタで栞に刷られ、日記帳のその日のページに貼っていく。そうして同じ日を何人かが読むことで、一つのページにいくつもの題名が重なり、冊子をとじると、挟まれた栞の堆積が透けて浮かび上がる。",
                     "あとで私がそのページを開くと、そこにあるのは、あの日の私が書いた言葉の断片と、誰かが読んで残した題名だ。この人は、どの言葉に立ち止まったのだろう。栞とページの言葉を見て、私もまた、自分が過ごした一日を想像していく。"
                 ],
                 images: [
@@ -231,8 +231,8 @@ const worksData = [
                     { src: "images/broken-cup/pamphlet-4.jpg", caption: "" },
                     { src: "images/broken-cup/cup.jpg", caption: "粘土のカップ" },
                     { src: "images/broken-cup/table.jpg", caption: "" },
-                    { src: "images/broken-cup/dougu.jpg", caption: "へんてこ道具" },
-                    { src: "images/broken-cup/tools-table.jpg", caption: "カップの変形に使う、3Dプリントした道具" },
+                    { src: "images/broken-cup/tools-table.jpg", caption: "へんてこ道具（3Dプリント）" },
+                    { src: "images/broken-cup/dougu.jpg", caption: "スプーンとフォーク？" },
                     { src: "images/broken-cup/sakuhin1.jpg", caption: "" },
                     { src: "images/broken-cup/sakuhin2.jpg", caption: "" },
                     { src: "images/broken-cup/sakuhin3.jpg", caption: "" },
