@@ -232,10 +232,12 @@ function renderDetailStory(work) {
 
     // 文章：01〜03 をまとめて上に並べる
     // hideTitle: true の章は、見出し（トグル）を出さず写真だけ使う
+    // 見出しを出す章だけで 01, 02… と数える
+    const shownNo = []; sections.reduce((n, s, i) => (shownNo[i] = s.hideTitle ? 0 : n + 1, s.hideTitle ? n : n + 1), 0);
     const secHTML = sections.map((s, i) => s.hideTitle ? "" : `
         <details class="story-sec" id="sec-${i + 1}">
             <summary class="story-sec-head">
-                <span class="sec-num">${pad(i + 1)}</span>
+                <span class="sec-num">${pad(shownNo[i])}</span>
                 <span class="sec-title">${esc(s.title)}</span>
                 ${s.titleEn ? `<span class="sec-title-en">${esc(s.titleEn)}</span>` : ""}
                 <span class="sec-arrow" aria-hidden="true">▶</span>
