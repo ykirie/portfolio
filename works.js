@@ -221,6 +221,7 @@ const worksData = [
             {
                 title: "当日の様子",
                 titleEn: "Workshop",
+                hideTitle: true,   // 見出しは出さず、写真だけ使う
                 text: [],
                 images: [
                     { src: "images/broken-cup/boards.jpg", caption: "" },
