@@ -532,18 +532,16 @@ summary.story-sec-head:hover .sec-title { opacity: .6; }
 @media (hover: hover) and (min-width: 821px) {
     .story-media .media-row .figure { position: relative; z-index: 0; }
     .story-media .media-row .figure img {
-        transition: transform .3s ease, box-shadow .3s ease;
         transform-origin: center;
     }
     .story-media .media-row .figure:first-child img { transform-origin: left center; }
     .story-media .media-row .figure:last-child img { transform-origin: right center; }
     .story-media .media-row .figure:hover { z-index: 5; }
     .story-media .media-row .figure:hover img {
-        transform: scale(1.8);
+        transform: scale(1.2);
         box-shadow: 0 10px 40px rgba(0,0,0,.18);
         cursor: zoom-in;
     }
-    .story-media .media-row[style*="--n:2"] .figure:hover img { transform: scale(1.4); }
 }
 /* 2枚ずつ×2段などのまとまり：中は詰めて、前後の写真との間は広めに */
 .media-set {
