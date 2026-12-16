@@ -17,7 +17,19 @@
   <!-- フォントは OS 標準のゴシック（Macはヒラギノ）を使うので、読み込みは不要です -->
   <link rel="stylesheet" href="style.css">
   <!-- Vercel Web Analytics（訪問数を見るため。Vercelの画面で Analytics を有効にすると動く） -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    // 作品ページは「?id=作品名」の形なので、分析画面で作品ごとに分かるよう /works/作品名 に置き換えて送る
+    window.va('beforeSend', function (event) {
+      try {
+        var u = new URL(event.url), id = u.searchParams.get('id'), page = u.searchParams.get('page');
+        if (id) u.pathname = '/works/' + id;
+        else if (page) u.pathname = '/' + page;
+        u.search = '';
+        return Object.assign({}, event, { url: u.toString() });
+      } catch (e) { return event; }
+    });
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
