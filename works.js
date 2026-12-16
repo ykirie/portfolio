@@ -78,7 +78,7 @@ const worksData = [
         // 作品ページいちばん上（横幅いっぱい）と一覧のサムネイル
         thumbnail: "images/awai-no-kotoba/header.jpg",
         focusY: 0.386,      // 写真の上から38.6%の位置をヘッダー・一覧の中心にする（以前のAdobeの切り抜きと同じ）
-        mediaRows: [1, 4, 1],   // 写真の並び：1枚目を大きく、ウェブ画面4枚を横並び、展示風景を大きく
+        mediaRows: [1, 3, 1],   // 写真の並び：1枚目を大きく、ウェブ画面3枚を横並び、展示風景を大きく
         // リード文：\n のところで改行される（文の切れ目で改行）
         lead: [
             "私が過ごした一日に、いくつの題名がつくだろう。",
@@ -94,7 +94,6 @@ const worksData = [
                 images: [
                     { src: "images/awai-no-kotoba/01-ipad.jpg", caption: "" },
                     { src: "images/awai-no-kotoba/02-web1.jpg", caption: "" },
-                    { src: "images/awai-no-kotoba/02-web2.jpg", caption: "" },
                     { src: "images/awai-no-kotoba/02-web3.jpg", caption: "" },
                     { src: "images/awai-no-kotoba/02-web4.jpg", caption: "" }
                 ]
