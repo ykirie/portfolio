@@ -106,7 +106,8 @@ const worksData = [
                     "あとで私がそのページを開くと、そこにあるのは、あの日の私が書いた言葉の断片と、誰かが読んで残した題名だ。この人は、どの言葉に立ち止まったのだろう。栞とページの言葉を見て、私もまた、自分が過ごした一日を想像していく。"
                 ],
                 images: [
-                    { src: "images/awai-no-kotoba/03-space.jpg", caption: "発酵メディア研究ゼミ「てんてん、してん」展示風景" }
+                    { src: "images/awai-no-kotoba/03-space.jpg", caption: "発酵メディア研究ゼミ「てんてん、してん」展示風景" },
+                    { src: "images/awai-no-kotoba/04-table.jpg", caption: "" }
                 ]
             }
         ],
