@@ -340,7 +340,7 @@ function renderDetailStory(work) {
     bindInternalLinks(el);
     bindFocus(el);
     fitStickyText(el);
-    bindSecScroll(el);
+    // bindSecScroll(el);   // トグルを開いたときに写真までスクロールする機能（今は使わない）
 }
 
 /* 章のトグルを開いたら、その章の写真・動画のところまでスクロールする（2列のときだけ） */
